@@ -75,7 +75,8 @@
    "Return Days 18-21 are bundled rather than detailed"
   ],
   "verdict": "A transparent, distance-and-time-detailed 21-day plan with solid acclimatization and clear glacier-safety notes, though it omits pricing tiers and staff-insurance specifics.",
-  "excludes": "International airfare/taxes, Pakistan visa fee, personal insurance, single supplement, sleeping bag, personal expenses, and tips for drivers/porters/staff."
+  "excludes": "International airfare/taxes, Pakistan visa fee, personal insurance, single supplement, sleeping bag, personal expenses, and tips for drivers/porters/staff.",
+  "checked": "2026-12"
  },
  {
   "domain": "chogoriadventure.com",
@@ -94,7 +95,8 @@
    "Pricing structure (group size, local vs foreign) not confirmable from retrievable content"
   ],
   "verdict": "Listed as a ~20-day, $2,700 fixed-departure Snow Lake/Hispar La trek, but the page did not load for the fetcher so details below the marketing summary are unconfirmed.",
-  "excludes": "Not retrievable - the page content could not be rendered; only a marketing summary was available via search."
+  "excludes": "Not retrievable - the page content could not be rendered; only a marketing summary was available via search.",
+  "checked": "2026-12"
  },
  {
   "domain": "trangoadventure.com",
@@ -123,7 +125,8 @@
    "Travel insurance and personal expenses excluded"
   ],
   "verdict": "A detailed, well-equipped 22-day package at $2,850 with clear glacier-safety protocols, porter limits and partial staff insurance, though pricing is flat and heli-rescue is on the trekker.",
-  "excludes": "International flights, travel insurance, Pakistan visa fee, tips, miscellaneous expenses, and Islamabad/Skardu sightseeing; staff insurance excludes helicopter rescue."
+  "excludes": "International flights, travel insurance, Pakistan visa fee, tips, miscellaneous expenses, and Islamabad/Skardu sightseeing; staff insurance excludes helicopter rescue.",
+  "checked": "2026-12"
  },
  {
   "domain": "movingmntns.com",
@@ -163,7 +166,8 @@
    "Pre/post-tour accommodation and personal gear excluded"
   ],
   "verdict": "The most granular and transparent 19-day itinerary of the set with an honest difficulty FAQ and full porter/permit inclusions, but priced high at $4,100 with no staff-insurance detail.",
-  "excludes": "International flights, visa fees, pre/post-tour accommodation, personal gear, travel insurance, staff tips, and porter services exceeding 20 kg."
+  "excludes": "International flights, visa fees, pre/post-tour accommodation, personal gear, travel insurance, staff tips, and porter services exceeding 20 kg.",
+  "checked": "2026-12"
  },
  {
   "domain": "epicexpeditions.co",
@@ -228,11 +232,11 @@
   ],
   "cons": [
    "Lower porter allowance (15 kg main bag, 5 kg day pack) than rivals' 20 kg",
-   "Tips of ~\u00a3140/US$175 into a group fund expected on top",
+   "Tips of ~£140/US$175 into a group fund expected on top",
    "Itinerary on page is summarised rather than fully day-labelled with locations",
    "No staff insurance detail and no local-vs-foreign pricing published"
   ],
   "verdict": "A UK-operator, financially-protected 22-day trip with an international leader, full technical-gear requirements and good comms, but a tighter 15 kg porter limit and a summarised itinerary.",
-  "excludes": "International flights, travel/trekking insurance, Pakistan visa, Islamabad lunches/dinners, personal equipment and clothing, and tips (~\u00a3140/US$175 group fund)."
+  "excludes": "International flights, travel/trekking insurance, Pakistan visa, Islamabad lunches/dinners, personal equipment and clothing, and tips (~£140/US$175 group fund)."
  }
 ]
