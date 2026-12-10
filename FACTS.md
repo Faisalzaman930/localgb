@@ -118,7 +118,13 @@ Towns: Skardu 2,228 · Gilgit ~1,500 · Karimabad ~2,500 · Fairy Meadows 3,300.
 - Altit Fort: ~11th century (~1,000–1,100 years old; NOT "900 years"). Baltit Fort: ~700+ years, UNESCO **Tentative List** (2004) + UNESCO Asia-Pacific award — GB has **no inscribed World Heritage Site** (Tentative: Baltit, CKNP, Deosai).
 - Hunza Serena: now branded **Hunza Serena Hotel** (upper tier, not mid-range). **Eagle's Nest Hotel (Duikar) and Hunza Serena are different hotels.** Serena GB properties: Altit Fort Residence, Hunza Serena Hotel, Gilgit Serena, Shigar Fort, Khaplu Palace, Sost. No Serena in Skardu town.
 - Hussaini Bridge: length estimates disagree — don't publish a length; toll charged.
-- Jahaan Restaurant (Gulmit) flagged temporarily closed (Jul 2026); Glacier Breeze (Passu) status unconfirmed — mark "check it's open".
+- **Google Maps status check (11 Dec 2026)** of every hotel/restaurant on the hotel, food and honeymoon pages:
+  - **Roomy Daastaan Hotel (Karimabad): PERMANENTLY CLOSED** - removed (Hunza hotels list is now 9).
+  - Jahaan Restaurant (Gulmit): still **temporarily closed**. Cafe 1972 (Mall of Gilgit): users report "may be closed".
+  - No usable listing: Mount Feast Restaurant (Skardu), Food Street Api Xhoq (Skardu), Hotel One Skardu; City Inn Restaurant (Skardu) listing very thin - all marked "confirm locally".
+  - Glacier Breeze (Passu) is open (listing has hours). Hunza Embassy Hotel now lists as "Hunza Embassy Hotel by Zeez".
+  - Byarsa Hotel is at **Lower Kachura (Shangrila Road)**, not Ponedas/in-town. Das-e-Basi is an orchard resort in **Nomal** (~25 km north of Gilgit), not Jutial.
+- **Trek operator prices re-pulled from operators' own sites, 11 Dec 2026** (see research/fact-check-2026-12/CHANGES.md). Most local operators rose USD 50-300 for 2027 (Trango K2 BC/Concordia now from $1,990; Hunza Guides K2 BC $2,840). Skardu Trekkers now lists Rakaposhi BC $1,250 and Nanga Parbat BC $1,100 (old tiers from $500/$700 gone). TourRangers Karambar is PKR 110,000 / ~$1,990 for foreigners (NOT $390).
 - Naltar: GB's main ski area — don't call it "Pakistan's only ski resort" (Malam Jabba, KP, also has lifts).
 - Administration: capital Gilgit; 3 divisions (Gilgit, Baltistan, Diamer-Astore); **10 functioning districts (14 notified)**; population 1,709,049 (2023 census); area ~72,496 km². Chief Minister **Amjad Hussain Azar (PPP), since 6 Jul 2026**. Governor: Syed Mehdi Shah (may change — avoid naming unless needed). 7 national parks: Khunjerab, Deosai, CKNP, Himalaya, Nanga Parbat, Qurumbar, Shandur.
 - Hazards: Shishper glacier GLOF hit Hassanabad and cut the KKH in Aug 2025; 2026 floods hit Naltar, Ishkoman (lake at Mayoon/Hasis), Shigar, Hisper, Astore, Jaglot–Skardu.
