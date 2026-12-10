@@ -157,6 +157,7 @@ CRUMB_LABELS = {
     "yasin-ishkoman": "Yasin & Ishkoman",
     "hunza-skardu": "Hunza & Skardu",
     "our-trips": "Our Trips",
+    "family-by-air": "Family by Air",
 }
 
 # Approx geo coordinates for place pages (lat, lon) — feeds schema.org geo.

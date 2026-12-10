@@ -180,7 +180,7 @@ def help_block(link: str, food: bool = False, dumpling: bool = False) -> str:
 
 
 # Our own trip pages carry their own booking box, so skip the "no booking, no catch" help block there.
-OWN_TRIPS = re.compile(r"^tours/(our-trips|yasin|hunza-skardu)(/|$)|^tours/(hunza|skardu|fairy-meadows)/\d+-days$")
+OWN_TRIPS = re.compile(r"^tours/(our-trips|yasin|hunza-skardu)(/|$)|^tours/(hunza|skardu|fairy-meadows)/(\d+-days|blossom|autumn|honeymoon|family-by-air|from-lahore|from-karachi)$")
 
 
 def wants_help(rel: str) -> bool:

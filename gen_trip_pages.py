@@ -416,9 +416,9 @@ YASIN_EXTRA = """<h2>Why go to Yasin Valley</h2>
 <h2>Best time for a Yasin Valley tour</h2>
 <p>June to September is the main season: warm days of around 22-26 &deg;C in July and August, cool nights, and Shandur open. Late April brings apricot and cherry blossom to lower Yasin, and September-October is harvest time with excellent light. From November to March nights drop well below freezing and snow can close the road from Gupis for days, so we don't run trips then. The Shandur Polo Festival is usually held in June; dates are announced in spring.</p>
 <h2>How to reach Yasin</h2>
-<p>Yasin is reached from Gilgit on the Gilgit-Shandur road: about 2 hours to Gahkuch, another 1-1.5 hours to Gupis, then about an hour up into the Yasin valley. In total that's 4-5 hours by private car. From Islamabad, either drive (12-16 hours to Gilgit, usually with a night in Chilas) or fly to Gilgit on PIA's small ATR planes - about an hour, but often cancelled for cloud. Our 6 and 7-day trips fly in and drive out; the 8-day trip is road all the way. More detail is in our <a href="/yasin/how-to-reach">how to reach Yasin guide</a>.</p>
+<p>Yasin is reached from Gilgit on the Gilgit-Shandur road: about 2 hours to Gahkuch, another 1-1.5 hours to Gupis, then about an hour up into the Yasin valley. In total that's 4-5 hours by private car. From Islamabad, either drive (12-16 hours to Gilgit, usually with a night in Chilas) or fly to Gilgit on PIA's small ATR planes - about an hour, but often cancelled for cloud. Our 5 and 9-day trips fly both ways, the 6 and 7-day trips fly in and drive out, and the 8 and 10-day trips are road all the way. More detail is in our <a href="/yasin/how-to-reach">how to reach Yasin guide</a>.</p>
 <h2>What a Yasin tour costs</h2>
-<p>Our private Yasin trips cost from PKR 66,000 per person for 6 days, PKR 77,000 for 7 days and PKR 88,000 for 8 days, for a group of 4 in 2026. That covers your own vehicle and a local driver, guesthouses and homestays, all meals, a local guide and our fee - shown as its own line on each trip page. Flights to Gilgit aren't included. There are no ATMs in Yasin, so bring cash from Gilgit for anything personal.</p>
+<p>Our private Yasin trips cost from PKR 55,000 per person for 5 days up to PKR 110,000 for 10 days, for a group of 4 in 2026. That covers your own vehicle and a local driver, guesthouses and homestays, all meals, a local guide and our fee - shown as its own line on each trip page. Flights to Gilgit aren't included. There are no ATMs in Yasin, so bring cash from Gilgit for anything personal.</p>
 <h2>Where you'll stay</h2>
 <p>There are no big hotels in Yasin, Phander or Ishkoman - that's part of the appeal. You'll sleep in simple, clean family guesthouses and homestays, and eat what the family eats. Expect patchy mobile signal: Jazz sometimes works in Yasin town, and not much beyond.</p>
 <h2>Is Yasin Valley safe?</h2>
@@ -426,11 +426,11 @@ YASIN_EXTRA = """<h2>Why go to Yasin Valley</h2>
 <p>Read our full <a href="/yasin">Yasin Valley travel guide</a>, <a href="/yasin/things-to-do">things to do in Yasin</a> and <a href="/yasin/weather">Yasin weather by month</a>.</p>"""
 
 YASIN_FAQ = [
-    ("How many days do you need for Yasin Valley?", "Six days is the minimum if you fly into Gilgit: one day each for Yasin, Phander and Shandur, plus travel. Seven days adds Ishkoman, and eight days lets you drive both ways from Islamabad."),
-    ("How much does a Yasin Valley tour cost?", "Our private trips start at PKR 66,000 per person for 6 days, for a group of 4 in 2026, including vehicle, driver, guesthouses, meals and a local guide. Flights to Gilgit are extra."),
+    ("How many days do you need for Yasin Valley?", "Five days is the minimum if you fly both ways. Six adds Shandur, seven adds Ishkoman, and nine or ten add Hunza."),
+    ("How much does a Yasin Valley tour cost?", "Our private trips start at PKR 55,000 per person for 5 days, for a group of 4 in 2026, including vehicle, driver, guesthouses, meals and a local guide. Flights to Gilgit are extra."),
     ("How far is Yasin from Gilgit?", "About 150 km, or 4-5 hours by private car via Gahkuch and Gupis."),
     ("When is the best time to visit Yasin Valley?", "June to September. Late April for blossom and September-October for harvest colours are also lovely. Winter is very cold and the road can close."),
-    ("Can we combine Yasin with Hunza?", "Yes - message us and we'll plan a 10-day Hunza and Yasin trip."),
+    ("Can we combine Yasin with Hunza?", "Yes - our 9 and 10-day trips do exactly that."),
 ]
 
 
@@ -441,29 +441,29 @@ HS_EXTRA = """<h2>Hunza or Skardu - why not both?</h2>
 <h2>Best time to go</h2>
 <p>May to October. For Deosai (roughly mid-June to late September) and Fairy Meadows (roughly May to September), go between June and September. Late July to mid-August brings monsoon landslides on parts of the route, so we keep a spare plan ready. Khunjerab Pass is open to visitors from May to October.</p>
 <h2>What it costs</h2>
-<p>From PKR 94,500 per person for 8 days, PKR 105,500 for 9 days and PKR 121,500 for 10 days, for a group of 4 in 2026, including your own vehicle and driver, guesthouses, all meals, local guides and our fee. The flight home from Skardu isn't included. Every trip page shows the full price breakdown.</p>
+<p>From PKR 83,500 per person for 7 days by air, PKR 94,500 for 8 days, PKR 105,500 for 9 days and PKR 121,500 for 10 days, for a group of 4 in 2026, including your own vehicle and driver, guesthouses, all meals, local guides and our fee. Flights aren't included. Every trip page shows the full price breakdown.</p>
 <p>Read our <a href="/hunza">Hunza guide</a>, <a href="/skardu">Skardu guide</a> and the <a href="/travel/gilgit-to-skardu">Gilgit to Skardu road guide</a>.</p>"""
 
 HS_FAQ = [
-    ("How many days do you need for Hunza and Skardu?", "Eight days is the comfortable minimum with a flight home from Skardu. Nine days adds Khunjerab Pass, and ten days adds Fairy Meadows."),
-    ("How much does a Hunza and Skardu tour cost?", "Our private trips start at PKR 94,500 per person for 8 days, for a group of 4 in 2026, excluding the flight home from Skardu."),
+    ("How many days do you need for Hunza and Skardu?", "Seven days if you fly both ways, eight with the road up from Islamabad. Nine days adds Khunjerab Pass, and ten adds Fairy Meadows."),
+    ("How much does a Hunza and Skardu tour cost?", "Our private trips start at PKR 83,500 per person for 7 days by air, for a group of 4 in 2026, excluding flights."),
     ("How long is the drive from Hunza to Skardu?", "About 7-9 hours via Gilgit and the Jaglot-Skardu road along the Indus."),
 ]
 
 
 DEST_HUBS = {
     "tours/yasin": dict(dest="Yasin & Ghizer", img="yasin-photo.webp", img_alt="Yasin Valley, Ghizer",
-                        title="Yasin Valley Tour 2026: 6, 7 & 8 Days from PKR 66,000",
-                        desc="Yasin Valley tour packages by a local Ghizer team: 6, 7 and 8-day trips to Yasin, Phander, Shandur and Ishkoman. Homestays, from PKR 66,000.",
-                        h1="Yasin Valley Tour: 6, 7 & 8 Day Trips With a Local Team",
-                        intro="Yasin is one of the most searched valleys in Gilgit-Baltistan and one of the least visited. It runs about 120 km north from Gupis in Ghizer district, with poplar-lined villages, a ruined stone fort and almost no tourist traffic. Very few operators run trips here, because there's no big hotel to fill. Our team is from Ghizer. Pick a length:",
+                        title="Yasin Valley Tour 2026: 5-10 Day Trips from PKR 55,000",
+                        desc="Yasin Valley tour packages by a local Ghizer team: 5-10 day trips to Yasin, Phander, Shandur, Ishkoman and Hunza. Homestays, from PKR 55,000.",
+                        h1="Yasin Valley Tour: 5-10 Day Trips With a Local Team",
+                        intro="Yasin is one of the most searched valleys in Gilgit-Baltistan and one of the least visited. It runs about 120 km north from Gupis in Ghizer district, with poplar-lined villages, a ruined stone fort and almost no tourist traffic. Very few operators run trips here, because there's no big hotel to fill. Our team is from Ghizer. Pick a length, from 5 to 10 days:",
                         extra=YASIN_EXTRA, faq=YASIN_FAQ),
     "tours/hunza-skardu": dict(dest="Hunza & Skardu", img="hunza-photo.webp", img_alt="Hunza Valley",
-                               title="Hunza & Skardu Tour 2026: 8, 9 & 10 Days from PKR 94,500",
+                               title="Hunza & Skardu Tour 2026: 7-10 Day Trips from PKR 83,500",
                                desc="Hunza and Skardu tours run by a local team: 8, 9 and 10-day Gilgit-Baltistan trips with family guesthouses, your own car and an itemised price.",
-                               h1="Hunza & Skardu Tour Packages: 8, 9 & 10 Day Trips",
+                               h1="Hunza & Skardu Tour Packages: 7-10 Day Trips",
                                extra=HS_EXTRA, faq=HS_FAQ,
-                               intro="Both valleys in one trip, by road through Gilgit and the Indus gorge, flying home from Skardu. Pick a length:"),
+                               intro="Both valleys in one trip, joined by road through Gilgit and the Indus gorge. Pick a length, from 7 days by air to 10 days with Fairy Meadows:"),
 }
 
 # ------------------------------------------------------------ SEO (Dec 2026) --
@@ -534,16 +534,45 @@ ALT = {
 }
 
 HUB_SEO = {  # hand-written comparison hubs: put our own trips first
-    "tours/hunza": ("Hunza", "Hunza Tour Packages 2026: 5, 6 & 7 Days from {p}",
+    "tours/hunza": ("Hunza", "Hunza Tour Packages 2026: 12 Local Trips from {p}",
                     "Hunza Tour Packages 2026: Our Local Trips & Others Compared",
-                    "Hunza tour packages 2026 from {p} per person: 5, 6 and 7-day trips by a local team, plus 10 other operators' Hunza tours compared."),
-    "tours/skardu": ("Skardu", "Skardu Tour Packages 2026: 5, 6 & 7 Days from {p}",
+                    "Hunza tour packages 2026 from {p}: 5-10 day, blossom, autumn, honeymoon and family trips by a local team, plus other operators compared."),
+    "tours/skardu": ("Skardu", "Skardu Tour Packages 2026: 10 Local Trips from {p}",
                      "Skardu Tour Packages 2026: Our Local Trips & Others Compared",
-                     "Skardu tour packages 2026 from {p} per person: 5, 6 and 7-day trips by a local team, plus 8 other operators' Skardu tours compared."),
-    "tours/fairy-meadows": ("Fairy Meadows", "Fairy Meadows Tour Packages 2026: 5 & 7 Days from {p}",
+                     "Skardu tour packages 2026 from {p}: 5-10 day, autumn, honeymoon and Lahore/Karachi trips by a local team, plus other operators compared."),
+    "tours/fairy-meadows": ("Fairy Meadows", "Fairy Meadows Tour Packages 2026: 5-10 Days from {p}",
                             "Fairy Meadows Tour Packages 2026: Our Local Trips & Others Compared",
-                            "Fairy Meadows tour packages 2026 from {p} per person: 5 and 7-day trips by a local team, plus other operators' tours compared."),
+                            "Fairy Meadows tour packages 2026 from {p}: 5-10 day trips with Hunza, Naltar, Astore and Skardu by a local team, plus other operators compared."),
 }
+
+
+# ---- more trips (trips_more.py): 5-10 days everywhere + seasonal / who-for / from-city
+from trips_more import NEW, EXTRAS_MORE, ALT_MORE  # noqa: E402
+EXTRAS.update(EXTRAS_MORE)
+ALT.update(ALT_MORE)
+TITLES, CRUMBS = {}, {}
+for _trip, _seo, _title, _crumb in NEW:
+    if _trip["slug"] not in SEO:
+        TRIPS.append(_trip)
+    SEO[_trip["slug"]] = _seo
+    if _title:
+        TITLES[_trip["slug"]] = _title
+    if _crumb:
+        CRUMBS[_trip["slug"]] = _crumb
+
+
+def ordered(trips):
+    """Durations first (5, 6, 7...), then the seasonal / who-it's-for / from-city trips."""
+    return sorted(trips, key=lambda x: (x["slug"] in CRUMBS, x["days"]))
+
+
+def card_price(x):
+    g4, cp = price(x["days"], x["extras"])
+    return f"From {pkr(cp)} pp (for two)" if x["slug"].endswith("honeymoon") else f"From {pkr(g4)} pp (group of 4)"
+
+
+def trip_name(x):
+    return SEO[x["slug"]][1].split(":")[0]
 
 
 def gallery(names, dest):
@@ -690,14 +719,17 @@ def linkify(text, used, self_url):
 def trip_page(t):
     g4, cp = price(t["days"], t["extras"])
     kw, h1, desc, gal = SEO[t["slug"]]
+    couple_first = t["slug"].endswith("honeymoon")
+    headline = cp if couple_first else g4
     assert len(desc) <= 155, (t["slug"], len(desc))
-    title = f"{t['days']} Days {kw} Tour 2026 from {pkr(g4)}"
+    title = TITLES[t["slug"]].format(p=pkr(headline)) if t["slug"] in TITLES else f"{t['days']} Days {kw} Tour 2026 from {pkr(headline)}"
     if len(title + " | Local Team") <= 60:
         title += " | Local Team"
+    assert len(title) <= 62, (t["slug"], title)
     t = dict(t, title=title, desc=desc, h1=h1)
     url = f"{DOMAIN}/{t['slug']}"
     parent = t["slug"].rsplit("/", 1)[0]
-    msg = (f"Hi Faisal, I'd like to book the {t['days']}-day {t['dest']} trip. "
+    msg = (f"Hi Faisal, I'd like to book the {trip_name(t)} trip. "
            f"Our dates: ___, number of people: ___. Could you send me a quote?")
     used = set()
     days_html = "\n".join(f"<li><h3>Day {i}: {html.escape(a)}</h3><p>{linkify(b, used, '/' + t['slug'])}</p></li>"
@@ -714,13 +746,13 @@ def trip_page(t):
     if t["flight_note"]:
         not_incl.insert(0, t["flight_note"])
     faq = t["faq"] + [
-        (f"How much does the {t['days']}-day {t['dest']} tour cost?",
+        (f"How much does the {trip_name(dict(t, slug=t['slug']))} cost?",
          f"From {pkr(g4)} per person for a group of 4, or {pkr(cp)} per person for a couple, in 2026. That covers your own vehicle and driver, guesthouses, all meals, a local guide and our fee. Solo travellers and bigger groups: ask for a quote."),
         ("How do we book?",
          f"Message us on WhatsApp ({WA_DISPLAY}) with your dates and group size. We'll send an itemised quote and confirm hotels before you pay anything."),
     ]
     faq_html = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)
-    siblings = [x for x in TRIPS if x["slug"] != t["slug"] and x["dest"] == t["dest"]]
+    siblings = ordered([x for x in TRIPS if x["slug"] != t["slug"] and x["dest"] == t["dest"]])
     other = cards(siblings)[len('<div class="trip-cards">'):-len("</div>")]
     body = f"""<p>{html.escape(t['intro'])}</p>
 <div class="trip-facts">
@@ -731,8 +763,7 @@ def trip_page(t):
 </div>
 <div class="trip-price">
 <div class="small">Private trip, 2026 prices</div>
-<div class="big">From {pkr(g4)} <span class="small">per person, group of 4</span></div>
-<div class="small">{pkr(cp)} per person for a couple. Solo or a bigger group? Ask us.</div>
+{('<div class="big">From ' + pkr(cp) + ' <span class="small">per person, for two</span></div>') if couple_first else ('<div class="big">From ' + pkr(g4) + ' <span class="small">per person, group of 4</span></div><div class="small">' + pkr(cp) + ' per person for a couple. Solo or a bigger group? Ask us.</div>')}
 <p><a class="trip-book" href="{html.escape(wa(msg))}" target="_blank" rel="noopener">{ICON}Get a quote on WhatsApp</a></p>
 </div>
 <h2>Day by day</h2>
@@ -762,13 +793,13 @@ def trip_page(t):
          "itinerary": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i, "name": f"Day {i}: {a}", "description": b}
              for i, (a, b) in enumerate(t["itinerary"], 1)]},
-         "offers": {"@type": "Offer", "price": g4, "priceCurrency": "PKR", "url": url,
+         "offers": {"@type": "Offer", "price": headline, "priceCurrency": "PKR", "url": url,
                     "availability": "https://schema.org/InStock",
-                    "description": "Per person, private trip for a group of 4"}},
+                    "description": "Per person, private trip for two" if couple_first else "Per person, private trip for a group of 4"}},
         {"@type": "Product", "name": title.split(" from ")[0], "description": desc, "url": url,
          "image": [f"{DOMAIN}/images/{n}-photo.webp" for n in gal],
          "brand": {"@type": "Brand", "name": "GB Guide"},
-         "offers": {"@type": "Offer", "price": g4, "priceCurrency": "PKR", "url": url,
+         "offers": {"@type": "Offer", "price": headline, "priceCurrency": "PKR", "url": url,
                     "availability": "https://schema.org/InStock", "seller": {"@id": f"{DOMAIN}/#local-team"}}},
         AGENCY,
         {"@type": "FAQPage", "mainEntity": [
@@ -776,7 +807,7 @@ def trip_page(t):
     crumbs = [("Home", "/"), ("Tours", "/tours")]
     seg = t["slug"].split("/")
     crumbs.append((t["dest"], "/" + "/".join(seg[:2])))
-    crumbs.append((f"{t['days']} Days", "/" + t["slug"]))
+    crumbs.append((CRUMBS.get(t["slug"], f"{t['days']} Days"), "/" + t["slug"]))
     return page(t["slug"], t["title"], t["desc"], crumbs,
                 f"{html.escape(t['dest'])} &middot; {t['days']}-day trip &middot; local team", t["h1"],
                 t["img"], t["img_alt"], f"{t['img_alt']} - on our {t['days']}-day {t['dest']} trip.", body, ld)
@@ -785,13 +816,13 @@ def trip_page(t):
 def cards(trips):
     return '<div class="trip-cards">' + "".join(
         f'<a href="/{x["slug"]}"><img src="/images/{trip_img(x)}-photo.webp" alt="{html.escape(ALT.get(trip_img(x), x["dest"]))}" loading="lazy" width="600" height="400">'
-        f'<b>{html.escape(SEO[x["slug"]][1].split(":")[0])}</b>'
-        f'<span>{html.escape(x["route"])}<br>From {pkr(price(x["days"], x["extras"])[0])} pp (group of 4)</span></a>'
+        f'<b>{html.escape(trip_name(x))}</b>'
+        f'<span>{html.escape(x["route"])}<br>{card_price(x)}</span></a>'
         for x in trips) + "</div>"
 
 
 def hub_page(rel, h):
-    trips = [x for x in TRIPS if x["dest"] == h["dest"]]
+    trips = ordered([x for x in TRIPS if x["dest"] == h["dest"]])
     faq = h.get("faq", [])
     faq_html = ("<h2>FAQ</h2><div class=\"faq\">" + "".join(
         f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq) + "</div>") if faq else ""
@@ -814,7 +845,7 @@ def our_trips_page():
                         ("Yasin & Ghizer", "The quiet valleys: Yasin, Phander, Shandur and Ishkoman."),
                         ("Fairy Meadows", "Two nights under Nanga Parbat, the ninth-highest mountain on earth."),
                         ("Hunza & Skardu", "The big Gilgit-Baltistan circuit, 8 to 10 days.")]:
-        groups.append(f"<h2>{html.escape(dest)}</h2><p>{html.escape(blurb)}</p>{cards([x for x in TRIPS if x['dest'] == dest])}")
+        groups.append(f"<h2>{html.escape(dest)}</h2><p>{html.escape(blurb)}</p>{cards(ordered([x for x in TRIPS if x['dest'] == dest]))}")
     body = ("<p>These are our own trips, run by our local team in Gilgit-Baltistan. Every one is private - your own car, "
             "your own driver, family-run guesthouses - with an itemised price where our fee is a line you can see. "
             "Pick a valley and a length, then message us your dates.</p>\n"
@@ -823,7 +854,7 @@ def our_trips_page():
               f"<a href=\"{html.escape(wa('Hi Faisal, I would like a custom Gilgit-Baltistan trip. Our dates: ___, people: ___.'))}\" target=\"_blank\" rel=\"noopener\">Message us</a> and we'll build it.</p>")
     crumbs = [("Home", "/"), ("Tours", "/tours"), ("Our Trips", "/tours/our-trips")]
     ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
-        {"@type": "ListItem", "position": i, "url": f"{DOMAIN}/{x['slug']}", "name": x["h1"]} for i, x in enumerate(TRIPS, 1)]}
+        {"@type": "ListItem", "position": i, "url": f"{DOMAIN}/{x['slug']}", "name": SEO[x["slug"]][1]} for i, x in enumerate(TRIPS, 1)]}
     return page("tours/our-trips",
                 "Gilgit-Baltistan Tours by a Local Team: 5-10 Day Trips 2026",
                 "Private 5 to 10-day Gilgit-Baltistan tours run by a local team: Hunza, Skardu, Yasin, Fairy Meadows. Family guesthouses, your own car and an itemised price.",
@@ -853,7 +884,7 @@ def add_banner(rel, dest):
     if rel in HUB_SEO:
         # Lead with our own trips: keyword + price title, new H1, cards, then the comparison.
         d, title, h1, desc = HUB_SEO[rel]
-        trips = [x for x in TRIPS if x["dest"] == d]
+        trips = ordered([x for x in TRIPS if x["dest"] == d])
         low = pkr(min(price(x["days"], x["extras"])[0] for x in trips))
         title, desc = title.format(p=low), desc.format(p=low)
         assert len(title) <= 60 and len(desc) <= 155, (rel, len(title), len(desc))
