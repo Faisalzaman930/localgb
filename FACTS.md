@@ -1,7 +1,7 @@
 # GB Guide — Canonical Fact Sheet
-> **Re-verified 2026-10-16** (previous pass 2026-06-27). Single source of truth for writing/editing pages.
+> **Re-verified 2026-10-16; December changes added 2026-12-11** (previous pass 2026-06-27). December evidence: `research/fact-check-2026-12/`. Single source of truth for writing/editing pages.
 > Full evidence (source URL + date for every line) is in `research/fact-check-2026-10/` (transport, safety-permits, prices, places).
-> Rules: where sources disagree, publish the RANGE and add "confirm locally / before travel". Never publish a hard number for anything in the LOW-CONFIDENCE list. Prices: always say "2026 prices" and a range. FX used: **USD 1 ≈ PKR 277** (Oct 2026).
+> Rules: where sources disagree, publish the RANGE and add "confirm locally / before travel". Never publish a hard number for anything in the LOW-CONFIDENCE list. Prices: always say "2026 prices" and a range. FX used: **USD 1 ≈ PKR 276-277** (interbank ~276.3, open market ~278-280, Dec 2026).
 
 ## Road distances & drive times (daylight + good weather; landslides/checkposts add 1–3 h; Jul–Aug add buffer days)
 - Islamabad ↔ Gilgit (KKH/N-35): ~560–600 km (route page markers: Besham 250, Chilas 445, Gilgit 575, Karimabad 675, Sost 755), 12–16 h by car; bus ~14–18 h
@@ -50,15 +50,16 @@ Towns: Skardu 2,228 · Gilgit ~1,500 · Karimabad ~2,500 · Fairy Meadows 3,300.
 ## Flights (all weather-dependent, frequently cancelled — always advise a road backup + buffer day)
 - **PIA is privately owned since 29 Jun 2026** (Arif Habib-led consortium). GB routes still operating (Oct 2026). Don't describe PIA as state-owned.
 - Islamabad ↔ Skardu (KDU): **PIA, Airblue, AirSial — all A320 jets** (no PIA ATR on this route now), ~1 h–1 h 10, ~13–21 flights/week (thinner in winter). Skardu is an international airport (since Dec 2021).
-- Islamabad ↔ Gilgit (GIL): **PIA only, ATR turboprop**, ~1 h, ~6 flights/week, visual-flight-rules → routine cloud/wind cancellations, often not retried same day. PIA has very few ATRs → the most fragile route.
+- Winter timetable (late Dec 2026): ISB↔Skardu ~11/week (PIA ~4, Airblue ~5, AirSial ~2); ISB↔Gilgit PIA ATR only a few days a week.
+- Islamabad ↔ Gilgit (GIL): **PIA only, ATR turboprop**, ~1 h, ~6 flights/week in season, visual-flight-rules → routine cloud/wind cancellations, often not retried same day. PIA has very few ATRs → the most fragile route.
 - Karachi ↔ Skardu: PIA direct, ~3–4/week, ~2 h 20. Lahore ↔ Skardu: PIA nonstop listed (frequency unconfirmed).
 - **No** Gilgit ↔ Skardu flights. **Fly Jinnah does not fly nonstop to Skardu/Gilgit. SereneAir is grounded (since Oct 2025) and never flew to Skardu** — never list it.
 - Satellite (RNP-AR) approaches for Skardu/Gilgit were planned for 2026 but are NOT confirmed live — don't claim fewer cancellations.
 
 ## Passes / seasons (snowfall-dependent; shifts weeks year to year)
-- **Khunjerab Pass:** officially open **year-round since 1 Dec 2024** (for trade). Winter passenger/tourist crossing not documented → practical tourist window **May–Oct**; winter access can be suspended for days. **Sost border: Mon–Fri only**, PK side ~09:00–17:00, closed on PK/China holidays; Chinese visa needed in advance; no self-drive in China.
-- **Babusar Pass:** opened **~25–27 May in 2026** (and ~22–23 May 2025), first one-way; can close again for snow in early June (fully closed ~4–6 Jun 2026). Closes for winter **late Oct–Nov** (2025: snow closures from ~6 Nov, formal closure 28–29 Nov). Daylight only — no travel after 6 pm (gates ~7 am–6 pm, Med confidence). Publish as "open roughly late May/June → Oct/Nov".
-- **Deosai:** ~mid-June → late Sep/early Oct; snowbound Nov–May; best Jun–Aug.
+- **Khunjerab Pass:** officially open **year-round since 1 Dec 2024** (for trade). Winter passenger/tourist crossing not documented → practical tourist window **May–Oct**; winter access can be suspended for days (snow stranded vehicles near the top mid-Nov 2026). **Sost border: Mon–Fri only**, PK side ~09:00–17:00, closed on PK/China holidays; Chinese visa needed in advance; no self-drive in China.
+- **Babusar Pass:** opened **~25–27 May in 2026** (and ~22–23 May 2025), first one-way; can close again for snow in early June (fully closed ~4–6 Jun 2026). Closes for winter **late Oct–Nov** (2025: snow closures from ~6 Nov, formal closure 28–29 Nov). Daylight only — no travel after 6 pm (gates ~7 am–6 pm, Med confidence). Publish as "open roughly late May/June → Oct/Nov". **2026: snow closed it to all traffic on 15 Oct 2026; the Kaghan (MNJ) road closed ~24 Nov until next summer.**
+- **Deosai:** ~mid-June → late Sep/early Oct; snowbound Nov–May; best Jun–Aug. **Camping inside the park banned since Sept 2025** (bear attack near Bara Pani); **seasonal hotels, camps and other commercial setups banned for the 2026 season** (notification Dec 2025). Never advertise a night on Deosai without "check current rules".
 - **Fairy Meadows:** ~Apr/May–Sep/Oct.
 - **Hunza blossom:** cherry/apricot peak late March–mid April (a season, not an official annual festival); autumn colour late Sep–Oct.
 - **Monsoon risk:** late July–mid August brought multi-day closures of the KKH, Jaglot–Skardu (S-1), Babusar and valley roads in **both 2025 and 2026**. Best road months: May–June and Sep–Oct. Best overall: May–October.
@@ -77,7 +78,7 @@ Towns: Skardu 2,228 · Gilgit ~1,500 · Karimabad ~2,500 · Fairy Meadows 3,300.
 - Gilgit → Raikot shared van ~PKR 500; taxi 5,000–7,000.
 
 ## Prices (2026 — always as ranges, "confirm locally")
-- Fuel: petrol ~PKR 390–400/L (revised weekly; peaked ~458 in Apr 2026). No GB fuel subsidy (GB's subsidy is on wheat) — never claim cheaper fuel in GB; remote pumps can charge more.
+- Fuel: petrol **~PKR 315/L (Dec 2026)**, now revised almost daily (was ~346 in early Nov, ~390-400 in Oct, peaked ~458 Apr 2026) - always say "check the current price". No GB fuel subsidy (GB's subsidy is on wheat) — never claim cheaper fuel in GB; remote pumps can charge more.
 - GB tourist vehicle entry fee: car PKR 2,000, motorcycle PKR 500 (since Jan 2025).
 - Flights one way: ISB–Skardu **PKR ~18,000–30,000**; ISB–Gilgit **PKR ~19,000–28,000** (peak season higher).
 - **Raikot–Tato jeep: ~PKR 8,000+ one way / ~16,000–22,500 return per jeep**, union-fixed (no haggling; shared seats may be refused to foreigners). Horse Tato→FM ~2,500.
@@ -102,7 +103,7 @@ Towns: Skardu 2,228 · Gilgit ~1,500 · Karimabad ~2,500 · Fairy Meadows 3,300.
 - **NOC abolished (Mar 2019)** for GB tourism, BUT foreigners must **register / show passport at police checkposts** — carry several passport + visa copies. Border buffer zones restricted: **10 mi from LoC**, 10 mi China/Afghan borders (Wakhan belt possibly 30 mi — Low).
 - Permit + licensed operator + guide needed: K2 BC / Baltoro / Concordia / Gondogoro La, Snow Lake / Biafo-Hispar, Shimshal passes, Chapursan beyond Baba Ghundi, Masherbrum Pass. No solo trekking in restricted zones. Permits can take 4 weeks–2 months.
 - **Mountaineering royalties (since May 2025, per person, unchanged 2026):** K2 USD 3,500 (summer); other 8,000ers USD 2,500; 7,000 m peaks ~USD 500. Pakistanis K2 PKR 50,000. (NOT "collective".)
-- **Advisories:** UK FCDO: GB is **not** under any "advise against" (GB-wide all-but-essential advice ran 12 Mar–15 Apr 2026 after unrest, then lifted); FCDO still advises against **all** travel on KKH Mansehra–Chilas. US: Pakistan Level 3 "Reconsider Travel"; GB not Level 4.
+- **Advisories:** UK FCDO: GB is **not** under any "advise against" (GB-wide all-but-essential advice ran 12 Mar–15 Apr 2026 after unrest, then lifted); FCDO still advises against **all** travel on KKH Mansehra–Chilas. US: Pakistan Level 3 "Reconsider Travel" (16 Jun 2026); GB not Level 4, but **KP is Level 4** (KKH below Chilas and Naran-Kaghan run through KP). **Canada (19 Oct 2026):** "high degree of caution"; "Do not travel by road to Gilgit-Baltistan"; avoid KKH Mansehra-Chilas. FCDO re-checked 10 Dec 2026: still no GB-wide warning.
 - **2026 events to reference carefully:** Mar 2026 unrest (Gilgit/Skardu curfews, mobile shutdown); GB elections 7 Jun 2026; Jul–Aug 2026 floods. Mobile/internet can be suspended during unrest, Muharram, and floods → carry offline maps and cash.
 
 ## SIM, cash, emergency
@@ -113,6 +114,7 @@ Towns: Skardu 2,228 · Gilgit ~1,500 · Karimabad ~2,500 · Fairy Meadows 3,300.
 ## Places, events, administration
 - **Shandur Polo Festival now in JUNE:** 20–23 Jun 2025; **11–13 Jun 2026** (GB beat Chitral 6–5). 2027 dates not announced — say "usually June–early July; dates announced in spring". Do NOT say "first week of July" or "mid-July".
 - Navroz 21 March. Ginani harvest festival usually June. GB winter festival ran 15–25 Jan (2024, 2025). Jashn-e-Baharan polo (Gilgit) spring, date varies (Mar/Apr). Silk Route Festival last held 2013–14 — not current. No official annual Karimabad "Cherry Blossom Festival" — say blossom season.
+- Khaplu Palace: built ~1840 (19th century) - NOT 17th century (Shigar Fort is ~1634, 17th c).
 - Altit Fort: ~11th century (~1,000–1,100 years old; NOT "900 years"). Baltit Fort: ~700+ years, UNESCO **Tentative List** (2004) + UNESCO Asia-Pacific award — GB has **no inscribed World Heritage Site** (Tentative: Baltit, CKNP, Deosai).
 - Hunza Serena: now branded **Hunza Serena Hotel** (upper tier, not mid-range). **Eagle's Nest Hotel (Duikar) and Hunza Serena are different hotels.** Serena GB properties: Altit Fort Residence, Hunza Serena Hotel, Gilgit Serena, Shigar Fort, Khaplu Palace, Sost. No Serena in Skardu town.
 - Hussaini Bridge: length estimates disagree — don't publish a length; toll charged.
