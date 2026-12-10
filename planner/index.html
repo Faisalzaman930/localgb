@@ -153,6 +153,10 @@ input[type=range]:hover::-webkit-slider-thumb { transform:scale(1.15); }
 .btn-next:disabled { opacity:.32; cursor:not-allowed; transform:none; }
 
 /* ─── RESULT ─────────────────────────────────────────── */
+/* One source of truth for which panel is showing (all screen sizes) */
+#wizardWrap.hidden { display:none; }
+#resultWrap:not(.active), #alreadyWrap:not(.active) { display:none; }
+#alreadyWrap.active { padding-top:68px; } /* clear the fixed navbar so Back is clickable */
 #result { display:none; }
 #result.active { display:block; animation:sIn .4s var(--ease) both; }
 
@@ -731,12 +735,12 @@ input[type=range]:hover::-webkit-slider-thumb { transform:scale(1.15); }
         <div class="choice" data-v="fairy">
           <span class="choice-icon">🌄</span>
           <div class="choice-title">Fairy Meadows</div>
-          <div class="choice-desc">Nanga Parbat base. 2-night detour off KKH. Jeep track + hike.</div>
+          <div class="choice-desc">Nanga Parbat views. 1-2 nights off the KKH. Jeep track + hike. Roughly May-Oct.</div>
         </div>
         <div class="choice" data-v="hidden">
           <span class="choice-icon">🏕</span>
           <div class="choice-title">Hidden Valleys</div>
-          <div class="choice-desc">Shimshal, Chapursan, Naltar, Bagrot. Zero other tourists.</div>
+          <div class="choice-desc">Naltar from Gilgit, Shimshal from upper Hunza. Few other tourists.</div>
         </div>
       </div>
     </div>
@@ -879,7 +883,9 @@ input[type=range]:hover::-webkit-slider-thumb { transform:scale(1.15); }
 /* ════════════════════════════════════════════════════════
    STATE
 ════════════════════════════════════════════════════════ */
-const S = { origin:null, entry:null, style:null, days:8, regions:new Set(), season:null, startDate:null, endDate:null, useSpecificDates:true, wakeHour:7, wakeMin:0, groupSize:'couple' };
+// wake 06:30 = the reference time the day plans are written for (no time shifting)
+const S = { origin:null, entry:null, style:null, days:8, regions:new Set(), season:null, startDate:null, endDate:null, useSpecificDates:true, wakeHour:6, wakeMin:30, groupSize:'couple' };
+const MAX_DAYS = 21;
 let cur = 0;
 const STEPS = 4;
 
@@ -894,45 +900,42 @@ const entryLabel = { 'fly-gilgit':'Flying into Gilgit','fly-skardu':'Flying into
 /* ════════════════════════════════════════════════════════
    SAMPLE GALLERY
 ════════════════════════════════════════════════════════ */
-function loadSample(entry, style, days, regions, season, wakeH, wakeM, groupSize) {
-  S.entry = entry; S.style = style; S.days = days;
-  S.regions = new Set(regions); S.season = season;
-  S.wakeHour = wakeH; S.wakeMin = wakeM; S.groupSize = groupSize;
-  S.useSpecificDates = false;
-  document.getElementById('sampleWrap').style.display = 'none';
-  document.getElementById('heroWrap').style.display = 'none';
-  buildItinerary();
+/* Which screen is showing. The sample gallery was removed, so the wizard is the landing view. */
+function showWizard() {
+  document.getElementById('heroWrap').style.display = '';
+  document.getElementById('wizardWrap').classList.remove('hidden');
+  ['resultWrap','alreadyWrap'].forEach(id => { const el = document.getElementById(id); el.classList.remove('active'); el.style.display = ''; });
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('alreadyPanel').classList.remove('active');
 }
 
-function startWizard() {
-  document.getElementById('sampleWrap').style.display = 'none';
-  if (isMobile()) {
-    document.getElementById('heroWrap').style.display = 'none';
-    document.getElementById('wizardWrap').classList.remove('hidden');
-  } else {
-    document.getElementById('heroWrap').style.display = '';
-    document.getElementById('wizardWrap').classList.remove('hidden');
-  }
+/* Step 1: origin, then reveal the entry routes */
+function selectOrigin(v) {
+  S.origin = v;
+  document.querySelectorAll('#originChoices .choice').forEach(c => c.classList.toggle('sel', c.dataset.v === v));
+  const reveal = document.getElementById('entryReveal');
+  const wasHidden = reveal.style.display === 'none';
+  reveal.style.display = '';
+  if (wasHidden) setTimeout(() => reveal.scrollIntoView({ behavior:'smooth', block:'nearest' }), 50);
+  updateNav();
+  updateLivePreview();
 }
 
 /* ════════════════════════════════════════════════════════
-   LIVE PREVIEW
+   LIVE PREVIEW - uses the same route builder as the result
 ════════════════════════════════════════════════════════ */
 function updateLivePreview() {
   const el = document.getElementById('livePreview');
   if (!el) return;
-  const nodes = [];
-  nodes.push('ISB');
-  if (S.entry === 'fly-gilgit' || S.entry === 'road-kkh') nodes.push('Gilgit');
-  if (S.entry === 'fly-skardu') nodes.push('Skardu');
-  if (S.entry === 'road-babusar') { nodes.push('Naran'); nodes.push('Babusar Pass'); nodes.push('Chilas'); }
-  if (S.entry === 'road-kkh') nodes.push('Chilas');
-  if (S.regions.has('fairy')) nodes.push('Fairy Meadows');
-  if (S.regions.has('hunza') || S.entry === 'fly-gilgit' || S.entry === 'road-kkh' || S.entry === 'road-babusar') nodes.push('Hunza');
-  if (S.regions.has('skardu')) nodes.push('Skardu');
-  if (S.regions.has('hidden')) nodes.push('Hidden Valleys');
-  if (S.days > 0) nodes.push(`${S.days}d`);
-  if (nodes.length <= 1) { el.innerHTML = ''; return; }
+  if (!S.entry) { el.innerHTML = ''; return; }
+  const regions = S.regions.size ? [...S.regions] : [];
+  let nodes;
+  if (regions.length) {
+    const plan = planTrip({ entry:S.entry, style:S.style || 'cultural', days:S.days, regions, season:S.season || 'autumn', foodKey:'mid', origin:S.origin });
+    nodes = plan.route.concat(`${plan.days.length}d`);
+  } else {
+    nodes = ['ISB', {'fly-gilgit':'Gilgit','fly-skardu':'Skardu','road-kkh':'Chilas','road-babusar':'Naran'}[S.entry], `${S.days}d`];
+  }
   el.innerHTML = nodes.map((n,i) => `${i>0?'<span class="lp-arrow">→</span>':''}<span class="lp-node${i===nodes.length-1?' highlight':''}">${n}</span>`).join('');
 }
 
@@ -947,31 +950,31 @@ function initLayout() {
   const entryParam = params.get('entry');
   const regionParam = params.get('region');
 
-  if (entryParam && ['fly-gilgit','fly-skardu','road-kkh','road-babusar'].includes(entryParam)) {
-    S.entry = entryParam;
-    if (regionParam) S.regions.add(regionParam);
-    // Hide gallery, go straight to wizard at step 1
-    document.getElementById('sampleWrap').style.display = 'none';
-    document.getElementById('heroWrap').style.display = isMobile() ? 'none' : '';
-    document.getElementById('wizardWrap').classList.remove('hidden');
-    // Pre-select the entry choice visually
-    setTimeout(() => {
-      const choice = document.querySelector(`#step-0 .choice[data-v="${entryParam}"]`);
-      if (choice) {
-        choice.classList.add('sel');
-        document.getElementById('btnNext').disabled = false;
-        updateLivePreview();
-      }
-      // Auto-advance to step 1
-      setTimeout(() => goStep(1), 300);
-    }, 100);
-    return;
+  showWizard();
+
+  // Pre-select a region from links like /planner?region=skardu
+  if (regionParam && ['hunza','skardu','fairy','hidden'].includes(regionParam)) {
+    S.regions.add(regionParam);
+    const rc = document.querySelector(`#step-3 .choice[data-v="${regionParam}"]`);
+    if (rc) rc.classList.add('sel');
   }
 
-  // Default: sample gallery is entry point - wizard hidden until user clicks "Build My Own"
-  document.getElementById('wizardWrap').classList.add('hidden');
-  if (isMobile()) {
-    document.getElementById('heroWrap').style.display = 'none';
+  // Trek pages link with ?entry=trekking: that's a trip style, not an entry route
+  if (entryParam === 'trekking') {
+    S.style = 'adventure';
+    const sc = document.querySelector('#step-1 .choice[data-v="adventure"]');
+    if (sc) sc.classList.add('sel');
+  }
+
+  // Pre-filled entry from links like /planner?entry=fly-gilgit: pick it and move to step 2
+  if (entryParam && ['fly-gilgit','fly-skardu','road-kkh','road-babusar'].includes(entryParam)) {
+    S.entry = entryParam;
+    document.getElementById('entryReveal').style.display = '';
+    const choice = document.querySelector(`#entryReveal .choice[data-v="${entryParam}"]`);
+    if (choice) choice.classList.add('sel');
+    updateNav();
+    updateLivePreview();
+    setTimeout(() => goStep(1), 300);
   }
 }
 
@@ -990,7 +993,7 @@ function updateProgress(step) {
 /* ════════════════════════════════════════════════════════
    CHOICES
 ════════════════════════════════════════════════════════ */
-document.querySelectorAll('.choices:not(.multi) .choice').forEach(card => {
+document.querySelectorAll('.choices[data-key]:not(.multi) .choice').forEach(card => {
   card.addEventListener('click', () => {
     const g = card.closest('.choices');
     g.querySelectorAll('.choice').forEach(c=>c.classList.remove('sel'));
@@ -1076,6 +1079,13 @@ function checkBudget() {
 /* ════════════════════════════════════════════════════════
    DATE RANGE CALENDAR
 ════════════════════════════════════════════════════════ */
+// Local-date ISO string. toISOString() converts to UTC, which shifted every
+// date back one day for visitors east of UTC (all of Pakistan).
+function isoLocal(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function tripDayCount() {
+  if (!S.startDate || !S.endDate) return 0;
+  return Math.round((new Date(S.endDate+'T00:00:00') - new Date(S.startDate+'T00:00:00')) / 86400000) + 1;
+}
 const _now = new Date();
 let calYear = _now.getFullYear();
 let calMonth = _now.getMonth();
@@ -1107,7 +1117,7 @@ function renderCal() {
   for (let i=0;i<firstDay;i++) html += `<div class="cal-cell empty"></div>`;
   for (let d=1;d<=daysInMonth;d++) {
     const dt = new Date(calYear, calMonth, d);
-    const iso = dt.toISOString().slice(0,10);
+    const iso = isoLocal(dt);
     const past = dt < today;
     let cls = 'cal-cell';
     if (past) cls += ' past';
@@ -1128,8 +1138,14 @@ function calClick(el) {
   renderCal();
   updateCalSelected();
   if (S.startDate && S.endDate) {
-    const diff = Math.round((new Date(S.endDate)-new Date(S.startDate))/(86400000));
-    S.days = Math.max(1, diff);
+    // Count both the first and the last day (11 Dec → 18 Dec is an 8-day trip)
+    let n = tripDayCount();
+    if (n > MAX_DAYS) {
+      const e = new Date(S.startDate + 'T00:00:00'); e.setDate(e.getDate() + MAX_DAYS - 1);
+      S.endDate = isoLocal(e); n = MAX_DAYS;
+      renderCal(); updateCalSelected();
+    }
+    S.days = Math.max(1, n);
     // Auto-detect season from start month
     const m = parseInt(S.startDate.slice(5,7));
     S.season = m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=10?'autumn':'winter';
@@ -1143,8 +1159,9 @@ function updateCalSelected() {
   if (!el) return;
   const note = document.getElementById('calWxNote');
   if (S.startDate && S.endDate) {
-    const diff = Math.round((new Date(S.endDate)-new Date(S.startDate))/(86400000));
-    el.innerHTML = `<span class="cal-sel-text">📅 <strong>${diff} days</strong> &nbsp;·&nbsp; ${S.startDate} → ${S.endDate} &nbsp;·&nbsp; Season: <em>${S.season}</em></span>`;
+    const diff = tripDayCount();
+    const capNote = diff >= MAX_DAYS ? ` &nbsp;·&nbsp; <em>${MAX_DAYS}-day maximum</em>` : '';
+    el.innerHTML = `<span class="cal-sel-text">📅 <strong>${diff} days</strong>${capNote} &nbsp;·&nbsp; ${S.startDate} → ${S.endDate} &nbsp;·&nbsp; Season: <em>${S.season}</em></span>`;
     if (note) note.style.display = '';
   } else if (S.startDate) {
     el.innerHTML = `<span class="cal-sel-text">📅 ${S.startDate} selected - now tap your return date</span>`;
@@ -1183,7 +1200,7 @@ function goStep(to) {
   // Step feedback micro-confirmations
   const feedbacks = {
     1: { 'fly-gilgit':'✈ Flying into Gilgit - Hunza route unlocked', 'fly-skardu':'✈ Flying into Skardu - K2 & Baltistan route', 'road-kkh':'🚗 KKH route - classic Pakistan road trip', 'road-babusar':'🏔 Babusar route - dramatic mountain crossing' },
-    2: { 'adventure':'🧗 Adventure mode - treks and base camps prioritised', 'photography':'📸 Photography mode - golden hour stops included', 'cultural':'🏛 Culture mode - forts, villages, Silk Road history', 'luxury':'🥂 Luxury mode - Serena-level accommodation', 'family':'👨‍👩‍👧 Family mode - accessible sights, no extreme altitude', 'budget':'🎒 Budget mode - max distance per rupee' },
+    2: { 'adventure':'🧗 Adventure mode - treks and base camps prioritised', 'photography':'📸 Photography mode - golden hour stops included', 'cultural':'🏛 Culture mode - forts, villages, Silk Road history', 'luxury':'🥂 Luxury mode - Serena-level accommodation', 'family':'👨‍👩‍👧 Family mode - gentler pace, fewer very long drives', 'budget':'🎒 Budget mode - max distance per rupee' },
   };
   const fb = document.getElementById('stepFeedback');
   if (fb) {
@@ -1231,7 +1248,6 @@ function onWakeTime(val) {
   else if (h <= 8) note.textContent = '🙂 Standard pace - you\'ll hit viewpoints in good morning light. Some dawn-only experiences will be swapped for mid-morning alternatives.';
   else if (h <= 9) note.textContent = '😌 Relaxed - mornings are slower. We\'ll prioritise bazaars, forts, and afternoon valley drives over dawn viewpoints.';
   else note.textContent = '🌙 Late starter - we\'ll design your days around late-morning starts. A few GB highlights (Eagle\'s Nest, Saiful Muluk) will include an honest note that you\'ll likely miss the best conditions.';
-  document.getElementById('btnNext').disabled = false;
 }
 
 /* ════════════════════════════════════════════════════════
@@ -1464,6 +1480,15 @@ function getWakeOffset() {
    ITINERARY BUILDER
 ════════════════════════════════════════════════════════ */
 function buildItinerary(opts = {}) {
+  // Guard: never build from incomplete answers - send the user back to the missing step
+  const missing = !S.entry ? 0 : !S.style ? 1 : (S.useSpecificDates && !(S.startDate && S.endDate)) ? 2 : S.regions.size === 0 ? 3 : -1;
+  if (missing >= 0) {
+    showWizard();
+    if (cur !== missing) goStep(missing); else updateNav();
+    const fb = document.getElementById('stepFeedback');
+    if (fb) fb.textContent = 'Please answer this one first.';
+    return;
+  }
   // Hide wizard, show result
   document.getElementById('wizardWrap').classList.add('hidden');
   document.getElementById('heroWrap').style.display = 'none';
@@ -1492,15 +1517,21 @@ function buildItinerary(opts = {}) {
   }
   if (!S.season) S.season = 'autumn';
   if (!S.groupSize) S.groupSize = 'couple';
-  const { entry, style, days, regions, season } = S;
-  const r = [...regions];
+  const { style, season } = S;
+  const r = [...S.regions];
   const pd = dailyCost[style];
   const stayKey = style === 'luxury' ? 'luxury' : style === 'budget' ? 'budget' : 'mid';
   const foodKey = stayKey;
 
-  // Title
-  const titles = { 'fly-gilgit':'Gilgit & Hunza','fly-skardu':'Skardu & Baltistan','road-kkh':'The KKH','road-babusar':'Naran to Karakoram' };
-  document.getElementById('rTitle').innerHTML = `Your ${days}-Day<br><em>${titles[entry]}</em>`;
+  // Plan the route (may switch Babusar → KKH out of season, drop what doesn't fit, etc.)
+  const plan = planTrip({ entry:S.entry, style, days:S.days, regions:r, season, foodKey, origin:S.origin });
+  const entry = plan.entry;
+  const days = plan.days.length;
+
+  // Title from the places actually visited
+  const visited = plan.regions.map(x => x === 'naltar' ? 'Naltar' : REGION_NAME[x]);
+  const titleWhere = visited.length ? visited.join(', ').replace(/, ([^,]*)$/, ' & $1') : 'Gilgit-Baltistan';
+  document.getElementById('rTitle').innerHTML = `Your ${days}-Day<br><em>${titleWhere}</em>`;
 
   // Live weather for entry point
   const entryCoords = {'fly-gilgit':[35.9208,74.3083],'fly-skardu':[35.2971,75.6333],'road-kkh':[35.9208,74.3083],'road-babusar':[34.7000,73.7000]};
@@ -1530,7 +1561,7 @@ function buildItinerary(opts = {}) {
   document.getElementById('rSub').textContent = `${styleLabel[style]} trip, ${entryLabel[entry].toLowerCase()}, ${season}${dateStr}.`;
 
   const pills = [entryLabel[entry], styleLabel[style], `${days} days`, season.charAt(0).toUpperCase()+season.slice(1)];
-  r.forEach(reg => pills.push({hunza:'Hunza',skardu:'Skardu',fairy:'Fairy Meadows',hidden:'Hidden Valleys'}[reg]));
+  visited.forEach(v => pills.push(v));
   document.getElementById('rPills').innerHTML = pills.map(p=>`<div class="result-pill">${p}</div>`).join('');
   renderAdjust();
 
@@ -1541,15 +1572,15 @@ function buildItinerary(opts = {}) {
   const rSub2 = document.getElementById('rSub');
   if (rSub2) rSub2.textContent += ` Wake ${wakeStr} · Best outdoor hours: ${outdoorWindow}.${uvNote}`;
 
-  // Route strip
-  const routeNodes = { 'fly-gilgit':['ISB','Gilgit','Hunza','Passu','Khunjerab'],'fly-skardu':['ISB','Skardu','Shigar','Deosai','Hunza'],'road-kkh':['ISB','Besham','Chilas','Fairy Meadows','Gilgit','Hunza'],'road-babusar':['ISB','Naran','Babusar','Chilas','Gilgit','Hunza'] };
-  const nodes = routeNodes[entry] || routeNodes['fly-gilgit'];
+  // Route strip - the real overnight stops, in order
+  const nodes = plan.route;
   document.getElementById('rRoute').innerHTML = nodes.map((n,i)=>`${i>0?'<div class="rl"></div>':''}<div class="rn"><div class="rn-dot ${i===0?'start':i===nodes.length-1?'end':''}"></div><div class="rn-name">${n}</div></div>`).join('');
 
-  // Warnings
-  let warn = '';
-  if (entry==='road-babusar' && season==='winter') warn = `<div class="budget-alert" style="margin-bottom:1.5rem"><strong>Babusar Pass is closed in winter</strong> (roughly Nov to late May). Your itinerary has been adjusted to use the KKH via Chilas instead.</div>`;
-  if (r.includes('skardu') && r.includes('hunza') && days < 9) warn += `<div class="budget-alert" style="margin-bottom:1.5rem"><strong>Skardu + Hunza in under 9 days is very tight.</strong> We've prioritised based on your entry point. To do both properly, increase to at least 11 days.</div>`;
+  // Warnings - from the planner (season closures, things that didn't fit) plus a few checks
+  let warn = plan.warnings.map(w => `<div class="budget-alert" style="margin-bottom:1rem">${w}</div>`).join('');
+  if (plan.regions.includes('skardu') && plan.regions.includes('hunza') && days < 11) warn += `<div class="budget-alert" style="margin-bottom:1rem"><strong>Skardu and Hunza together is tight in ${days} days.</strong> The road between them is 4-5h each way. 11+ days lets you enjoy both.</div>`;
+  if (season === 'summer') warn += `<div class="budget-alert" style="margin-bottom:1rem">🌧 <strong>Monsoon note:</strong> from late July to mid-August, floods closed the KKH, the Skardu road and Babusar for days in both 2025 and 2026. Keep slack in the plan.</div>`;
+  if (S.origin === 'international' && entry === 'road-kkh') warn += `<div class="budget-alert" style="margin-bottom:1rem"><strong>For foreign travellers:</strong> the UK FCDO advises against all travel on the KKH Mansehra-Chilas section. Many visitors fly into Gilgit or Skardu instead${OPEN.babusar(season) ? ', or use the Babusar route' : ''}.</div>`;
 
   // Late riser warning
   const wakeOffset = getWakeOffset();
@@ -1557,21 +1588,18 @@ function buildItinerary(opts = {}) {
     warn += `<div class="budget-alert" style="margin-bottom:1rem">⏰ <strong>Late start note:</strong> You wake at ${String(S.wakeHour).padStart(2,'0')}:${String(S.wakeMin).padStart(2,'0')}. Eagle's Nest, Saiful Muluk, and Deosai sunrise require a 05:30-06:00 start to catch the best conditions. Consider one early push on those days - or accept you'll see them in good (not perfect) light.</div>`;
   }
 
-  // Feasibility checks
-  if (S.regions.size === 1 && days > 10) {
-    const reg = [...S.regions][0];
-    const regName = {hunza:'Hunza',skardu:'Skardu',fairy:'Fairy Meadows',hidden:'Hidden Valleys'}[reg];
-    warn += `<div class="budget-alert" style="margin-bottom:1rem">📍 <strong>Depth vs coverage:</strong> You've selected only ${regName} for ${days} days. You'll run out of structured activities around day 7-8. We've added rest days and side trips - but consider adding a second region for a more complete trip.</div>`;
-  }
-  if (r.includes('fairy') && days < 5) {
-    warn += `<div class="budget-alert" style="margin-bottom:1rem">⚠️ <strong>Fairy Meadows needs at least 5 days total</strong> - the jeep track + hike in, one night, hike out, and return journey consume 2 full days. With under 5 days, we've removed it from your itinerary.</div>`;
+  // Lots of slack days = room for another region
+  const slowCount = plan.days.filter(d => d.title.startsWith('Slow day')).length;
+  if (slowCount >= 3) {
+    warn += `<div class="budget-alert" style="margin-bottom:1rem">📍 <strong>${slowCount} slow days in this plan.</strong> You've got time for more - consider adding another region.</div>`;
   }
 
   document.getElementById('rWarn').innerHTML = warn;
 
   // Generate days into the live, editable plan state
-  currentCtx = { entry, style, days, regions:r, season, stayKey, foodKey, wlat, wlon, pd, total: pd*days };
-  currentItinerary = makeDays(entry, style, days, r, season, stayKey, foodKey);
+  currentCtx = { entry:S.entry, origin:S.origin, style, days:S.days, regions:r, season, stayKey, foodKey, wlat, wlon, pd, total: pd*days,
+    startDate:S.startDate, endDate:S.endDate, useSpecificDates:S.useSpecificDates, groupSize:S.groupSize };
+  currentItinerary = plan.days;
   renderDays();
 
   // Practical
@@ -1615,6 +1643,8 @@ function buildItinerary(opts = {}) {
 
   // ── API calls - all vars now defined ──────────────────
   fetchRates(total);
+  document.getElementById('rFlightStatus').style.display = 'none';
+  document.getElementById('rLiveFlights').style.display = 'none';
   if (entry === 'fly-gilgit' || entry === 'fly-skardu') {
     const airport = entry === 'fly-gilgit' ? 'GIL' : 'KDU';
     fetchFlightStatus(airport);
@@ -1730,14 +1760,15 @@ function renderDays() {
     const bdHtml = buildDayBody(d, foodKey);
     let dateLabel = '';
     if (S.useSpecificDates && S.startDate) {
-      const dt = new Date(S.startDate);
+      const dt = new Date(S.startDate + 'T00:00:00');
       dt.setDate(dt.getDate() + i);
       const opts = { weekday:'short', month:'short', day:'numeric' };
       dateLabel = `<div class="day-date">${dt.toLocaleDateString('en-GB', opts)}</div>`;
     }
     const titleLower = d.title.toLowerCase();
     let dayType = 'normal';
-    if (i === 0 || titleLower.includes('arrive') || titleLower.includes('islamabad') || titleLower.includes('drive to')) dayType = 'arrival';
+    if (d.type) dayType = i === 0 ? 'arrival' : d.type;
+    else if (i === 0 || titleLower.includes('arrive') || titleLower.includes('islamabad') || titleLower.includes('drive to')) dayType = 'arrival';
     else if (titleLower.includes('departure') || titleLower.includes('return') || titleLower.includes('chilas to')) dayType = 'transit';
     else if (titleLower.includes('rest') || titleLower.includes('slow') || titleLower.includes('free day')) dayType = 'rest';
     else if (titleLower.includes('eagle') || titleLower.includes('khunjerab') || titleLower.includes('deosai') || titleLower.includes('fairy meadows') || titleLower.includes('k2') || titleLower.includes('base camp') || titleLower.includes('babusar')) dayType = 'peak';
@@ -1854,168 +1885,497 @@ function mkDay(title, location, estCost, placeKey, foodKey, tip) {
   };
 }
 
-function makeDays(entry, style, days, regions, season, stayKey, foodKey) {
-  const arr = [];
-  const pd = dailyCost[style];
-  const cost = style==='luxury' ? 'Rs 45,000+' : style==='budget' ? 'Rs 5,000-8,000' : `Rs ${(pd/1000).toFixed(0)}k-${(pd*1.3/1000).toFixed(0)}k`;
+/* ════════════════════════════════════════════════════════
+   ROUTE PLANNER
+   Builds the trip as a real route: it tracks where the traveller
+   sleeps each night, visits regions in geographic order from the
+   entry point (no backtracking), checks what is open in the chosen
+   season, gives every day its own content, keeps a flight buffer
+   day, and always ends with a way home from where the trip ends.
+   Facts and drive times follow FACTS.md.
+════════════════════════════════════════════════════════ */
+const _I = (t, a, c) => ({ t, a, c });
+const _B = (label, items) => ({ label, items });
 
-  if (entry === 'fly-gilgit') {
-    arr.push(mkDay('Arrive in Gilgit','Gilgit City · 1,500m','Flight + day','gilgit',foodKey,'Gilgit airport is tiny. Immigration and bag collection take under 20 minutes. Taxis to town: Rs 200-400, negotiate before getting in.'));
-    if (days >= 2) arr.push(mkDay('Drive to Karimabad','Gilgit → Hunza · 100km · 2-3h',cost,'hunza',foodKey,'Stop at the Rakaposhi Viewpoint en route - the mountain dominates the entire horizon for 20 minutes of driving. Don\'t miss it.'));
-    if (days >= 3) arr.push(mkDay('Attabad Lake & Passu','Upper Hunza · 2,600-2,900m',cost,'attabad',foodKey,'The Attabad tunnel crossing is worth doing slowly - each window is a different angle on the lake. Don\'t rush it.'));
-    if (days >= 4 && regions.includes('hunza')) {
-      if (season !== 'winter') arr.push(mkDay('Khunjerab Pass','Upper Gojal · 4,693m',cost,'attabad',foodKey,'The Chinese border gate is literal: a painted arch across the road. You can walk to it but not through it without a visa. The view south into Pakistan from the top is extraordinary.'));
-    }
-    if (days >= 5 && regions.includes('fairy')) {
-      arr.push(mkDay('Fairy Meadows','Raikot Bridge → 3,300m',cost,'fairy',foodKey,'The jeep track terrifies every first-time visitor. This is normal. The driver does it daily. Look at the view, not the road.'));
-      arr.push(mkDay('Fairy Meadows Day 2','Nanga Parbat Base Camp area',cost,'fairy',foodKey,'If you only have one extra day at the meadow, the hike toward base camp is the one to do. Go as far as you can before turning back.'));
-    }
-    if (days >= 6 && regions.includes('hidden')) {
-      arr.push(mkDay('Shimshal Valley Day Trip','Shimshal · 3,100m',cost,'hunza',foodKey,'Shimshal has its own dialect (Wakhi), its own culture, and until 2003 had no road. The jeep road makes it a long day trip from Passu - but the valley still feels completely remote.'));
-    }
-  }
-  else if (entry === 'fly-skardu') {
-    arr.push(mkDay('Arrive in Skardu','Skardu · 2,228m','Flight + day','skardu',foodKey,'The flight approach over the Karakoram is one of the great aviation experiences. Sit on the right going to Skardu. Window seat is non-negotiable.'));
-    if (days >= 2) arr.push(mkDay('Shigar Valley','Shigar · 2,300m · ~45km from Skardu',cost,'shigar',foodKey,'The Shigar Fort Residence is worth a visit even if you\'re not staying. Ask politely at reception - non-guests can usually look around.'));
-    if (days >= 3) arr.push(mkDay('Deosai Plains','Deosai · 4,114m avg',cost,'deosai',foodKey,'Altitude sickness at Deosai is common - you\'re at 4,000m+ for hours. Go slowly on arrival. If you feel serious headache or nausea, descend immediately.'));
-    if (days >= 4) arr.push(mkDay('Kachura Lakes & Katpana','Near Skardu',cost,'skardu',foodKey,'Katpana Desert is often skipped because it sounds too odd. Don\'t skip it - cold desert dunes with K2-range peaks is an image you won\'t find anywhere else on Earth.'));
-    if (days >= 5 && regions.includes('skardu')) {
-      arr.push(mkDay('Khaplu Valley','Khaplu · 2,600m · 100km east',cost,'skardu',foodKey,'The drive to Khaplu along the Shyok River is itself worth the trip. The valley walls close in and the river turns milky-white from glacier melt.'));
-    }
-    if (days >= 7 && regions.includes('hunza')) {
-      arr.push(mkDay('Drive to Gilgit','Skardu → Gilgit · ~200km · 4-5h by road',cost,'gilgit',foodKey,'There are no Skardu-Gilgit flights - this is a road day along the Indus gorge. In late 2026 some flood-damaged sections of the Skardu road still add 1-2h, so start early.'));
-      arr.push(mkDay('Hunza Valley','Gilgit → Karimabad',cost,'hunza',foodKey,'After Skardu, Hunza feels almost alpine in comparison - greener, more terraced, more cultivated. Different GB entirely.'));
-    }
-  }
-  else if (entry === 'road-kkh') {
-    arr.push({ title:'Islamabad to Chilas', location:'Chilas · 1,250m · ~450km · 10-13h', estCost:'Fuel/bus',
-      blocks:[
-        { label:'Morning', items:[{t:'06:00',a:'Leave Islamabad early - you want to cover Kohistan in daylight. Besham is your first real stop (4-5h in). Fuel and food.',c:'-'},{t:'09:00',a:'<strong>Besham</strong> - the gorge narrows dramatically here. The Indus runs fast and milky. Good fuel stop. Buddhist rock carvings at Komila just north.',c:'Free'}]},
-        { label:'Afternoon', items:[{t:'13:00',a:'<strong>Kohistan District</strong> - drive without unnecessary stops. Conservative area. Stay on the KKH.',c:'-'},{t:'16:00',a:'<strong>Arrive Chilas</strong>. Hotel check-in first, then the <strong>Chilas Rock Carvings</strong> - thousands of Buddhist petroglyphs along the Indus riverbank, 10 min from the bazaar. Almost no visitors.',c:'Free'}]},
-        { label:'Evening', items:[{t:'19:00',a:'<strong>Chilas Bazaar</strong> dinner - basic but filling. The town is conservative: women should cover fully here.',c:'Rs 400-700'}]},
-      ],
-      food: 'Chilas has basic dhabas on the main road. Daal + roti + chai is the reliable order.',
-      stay: style==='luxury' ? 'PTDC Motel Chilas (best option) - confirm the 2026 rate' : 'Chilas Inn or Al-Faisal Hotel - budget rooms, confirm the 2026 rate',
-      tip: 'Chilas is a logistics stop, not a destination. Get there before dark, rest, leave at dawn. Note: the UK FCDO advises against all travel on the KKH Mansehra-Chilas section, and protests at Chilas have blocked the road for days in 2026 - foreigners following that advice fly or use Babusar (seasonal).',
-    });
-    if (regions.includes('fairy') && days >= 3) {
-      arr.push(mkDay('Fairy Meadows Detour','Raikot Bridge → 3,300m',cost,'fairy',foodKey,'The Raikot Bridge turnoff is on the KKH between Chilas and Gilgit. Easy to miss - watch for the sign on the right heading toward Gilgit.'));
-      arr.push(mkDay('Fairy Meadows & Return KKH','Meadow → Raikot → Gilgit',cost,'fairy',foodKey,'Coming down from the meadow is harder on the knees than going up. Take it slowly.'));
-    }
-    arr.push(mkDay('Gilgit','Gilgit City · 1,500m',cost,'gilgit',foodKey,'After 1-2 days of hard driving/trekking, Gilgit feels like a city. The bazaar, the bridges, and a proper meal.'));
-    if (regions.includes('hunza')) arr.push(mkDay('Hunza Valley','Gilgit → Karimabad',cost,'hunza',foodKey,'The Rakaposhi viewpoint on the KKH between Gilgit and Hunza should not be missed. The mountain fills the horizon for a full 10 minutes of driving.'));
-  }
-  else if (entry === 'road-babusar') {
-    arr.push({ title:'Islamabad to Naran', location:'Naran · 2,409m · ~270-283km · 6-9h', estCost:'Drive day',
-      blocks:[
-        { label:'Morning', items:[{t:'08:00',a:'Leave Islamabad. Abbottabad is a good breakfast stop (1.5h). The tandoor bread and halwa puri is worth the detour.',c:'Rs 400-700'},{t:'10:30',a:'<strong>Balakot</strong> - entry to the Kaghan Valley. The road narrows and the Kunhar River appears on your left.',c:'-'}]},
-        { label:'Afternoon', items:[{t:'13:00',a:'<strong>Arrive Naran</strong>. It\'s touristy. That\'s fine. The scenery starts 10km from town.',c:'-'},{t:'15:00',a:'<strong>Kunhar River walk</strong> south of town - trout visible in clear water, local fishermen.',c:'Free'}]},
-        { label:'Evening', items:[{t:'19:00',a:'<strong>Naran Bazaar dinner</strong>. Fresh trout is what Naran is known for. Rs 800-1,500/person.',c:'Rs 800-1,500'}]},
-      ],
-      food: PLACES.naran.food[foodKey], stay: PLACES.naran.stay[foodKey],
-      tip: 'Book accommodation ahead in July-August. Naran is overwhelmed in peak season - the main road becomes a car park.',
-    });
-    arr.push(mkDay('Lake Saiful Muluk & Lulusar','Upper Kaghan · 3,224-3,440m',cost,'naran',foodKey,'Go to Saiful Muluk before 9am. The colour and the reflections are best in the first 2 hours after dawn. By 11am it can be crowded and slightly hazy.'));
-    arr.push({ title:'Babusar Pass into GB', location:'Babusar Top · 4,173m → Chilas', estCost:cost,
-      blocks:[
-        { label:'Morning', items:[{t:'06:00',a:'Early start from Naran. The ~65km road to Babusar Top takes about 2h in good conditions. The pass is daylight-only (gates ~7am-6pm).',c:'-'},{t:'08:30',a:'<strong>Babusar Pass (4,173m)</strong> - from the top you can see both the Himalayas (south) and Karakoram (north) simultaneously. Allow 1h at the top.',c:'Free'}]},
-        { label:'Afternoon', items:[{t:'09:30',a:'<strong>Descent to Chilas</strong> - ~110km, 3-4h. You drop from alpine meadow to desert gorge. The contrast is startling.',c:'-'},{t:'13:30',a:'<strong>Chilas Rock Carvings</strong> if energy allows. Otherwise straight to Gilgit.',c:'Free'},{t:'17:00',a:'<strong>Arrive Gilgit</strong> (about 3h from Chilas).',c:'-'}]},
-        { label:'Evening', items:[{t:'19:00',a:'<strong>Gilgit Bazaar</strong> exploration and recovery dinner.',c:'Rs 400-700'}]},
-      ],
-      food: PLACES.gilgit.food[foodKey], stay: PLACES.gilgit.stay[foodKey],
-      tip: 'Cars do cross Babusar in season, but the road is steep (brake failure causes most accidents) and snow can shut it at short notice. If you\'d rather not drive it, Naran jeeps run to Babusar Top (official 2026 fare Rs 12,000 return).',
-    });
-    if (regions.includes('hunza') && days >= 4) arr.push(mkDay('Hunza Valley','Gilgit → Karimabad',cost,'hunza',foodKey,'After Babusar and Chilas, arriving in green-terraced Hunza feels like a different planet.'));
-  }
+const BASE_NAME = { gilgit:'Gilgit', hunza:'Karimabad', skardu:'Skardu', chilas:'Chilas', naran:'Naran', fairy:'Fairy Meadows', isb:'Islamabad' };
+const REGION_NAME = { hunza:'Hunza', skardu:'Skardu', fairy:'Fairy Meadows', hidden:'Hidden Valleys' };
 
-  // Pad with varied extra days if needed
-  const extraDayOptions = entry === 'fly-skardu' ? [
-    { title:'Satpara Lake & Kharpocho Fort', location:'Satpara · ~2,600m · near Skardu',
-      blocks:[
-        { label:'Morning', items:[{t:'08:00',a:'<strong>Satpara Lake</strong> - just south of Skardu, on the Deosai road. The lake is a reservoir now but still beautiful: clear turquoise water surrounded by rocky peaks.',c:'Free'},{t:'09:30',a:'<strong>Old Satpara</strong> - just past the lake dam, a small village with traditional Balti stone houses almost unchanged for centuries.',c:'Free'}]},
-        { label:'Afternoon', items:[{t:'13:00',a:'<strong>Kharpocho Fort</strong> - the rock fort above Skardu city. 20-minute climb from the bazaar. Views of the entire Skardu valley and the Indus.',c:'Free'},{t:'15:00',a:'<strong>Skardu Bazaar</strong> - the main commercial street. Gems and minerals from the surrounding mountains are sold here cheaply.',c:'Shopping'}]},
-        { label:'Evening', items:[{t:'19:00',a:'Dinner at a proper restaurant in Skardu. Try mamtu (Balti dumplings) if available.',c:'Rs 500-800'}]},
-      ],
-      food:'Skardu has the best restaurant options in Baltistan. This is the evening to try somewhere new.',
-      stay:'Same guesthouse as previous night.',
-      tip:'The gem shops in Skardu bazaar sell aquamarine, tourmaline, and topaz directly from local miners. Prices are a fraction of what they cost in Lahore or Karachi.',
-    },
-    { title:'Manthokha Waterfall & Kharmang', location:'Kharmang Valley · 2,800m · 80km from Skardu',
-      blocks:[
-        { label:'Morning', items:[{t:'07:30',a:'Early start for Kharmang Valley, south of Skardu along the Indus. The road follows the river through narrow gorge sections.',c:'-'},{t:'09:30',a:'<strong>Manthokha Waterfall</strong> - 70m high, crashing through a narrow canyon. A short walk from the road. Cold spray on a hot day is welcome.',c:'Free'}]},
-        { label:'Afternoon', items:[{t:'12:00',a:'<strong>Kharmang Bazaar</strong> lunch - small town with basic food, but the setting (valley surrounded by granite walls) is dramatic.',c:'Rs 400-700'},{t:'14:00',a:'Return drive to Skardu. Stop at the Indus viewpoint 30km before town - the river is widest here and the gravel bars are white.',c:'Free'}]},
-        { label:'Evening', items:[{t:'18:30',a:'Rest and sunset from your guesthouse rooftop or any high point near town.',c:'Free'}]},
-      ],
-      food:'Pack lunch from your guesthouse or eat in Kharmang - basic but authentic.',
-      stay:'Same guesthouse as previous night.',
-      tip:'Kharmang is 2h from Skardu on a reasonable road. It feels completely off-circuit - you won\'t see other tourists.',
-    },
-    { title:'Shangrila Resort & Lower Kachura', location:'Kachura · 2,344m · ~20km (30-40 min) from Skardu',
-      blocks:[
-        { label:'Morning', items:[{t:'09:00',a:'<strong>Shangrila Resort (Shangri-La)</strong> - the historic resort on Lower Kachura Lake. You don\'t need to stay here to walk the grounds. The famous DC-3 aircraft cafe is here. Day visitors pay an entry fee (~Rs 1,000, confirm).',c:'~Rs 1,000 entry'},{t:'10:30',a:'<strong>Lower Kachura Lake</strong> - walk the shoreline. The water is cold even in summer. Early morning has the best light.',c:'Free'}]},
-        { label:'Afternoon', items:[{t:'13:00',a:'Drive to <strong>Upper Kachura Lake</strong> (5km further). Smaller, quieter, with less infrastructure and arguably better views.',c:'Free'},{t:'15:00',a:'<strong>Skardu Fort viewpoint</strong> on the return - the old fort visible from the road has a narrow path to the top.',c:'Free'}]},
-        { label:'Evening', items:[{t:'19:00',a:'Skardu town for dinner. Last chance for Balti cuisine before departure.',c:'Rs 500-900'}]},
-      ],
-      food:'The Shangrila restaurant is overpriced for tourists. Eat at the lake\'s edge with food from a dhaba on the main road instead.',
-      stay:'Same guesthouse as previous night.',
-      tip:'Upper Kachura is 5 minutes past Lower Kachura and almost always quieter. Worth the short detour.',
-    },
-  ] : [
-    { title:'Baltit Fort & Karimabad Lanes', location:'Karimabad · 2,438m',
-      blocks:[
-        { label:'Morning', items:[{t:'09:00',a:'<strong>Baltit Fort</strong> - the 700-year-old Hunza royal palace. The interior has been restored and is genuinely impressive. Foreigners pay ~Rs 2,000 with a guided tour included (2026, confirm on arrival). Allow 1.5h.',c:'~Rs 2,000 entry'},{t:'10:30',a:'<strong>Karimabad old lanes</strong> - below the fort, narrow alleys between dry stone walls and traditional wooden-framed houses. Largely empty of tourists.',c:'Free'}]},
-        { label:'Afternoon', items:[{t:'13:00',a:'<strong>Altit Village</strong> - 5km from Karimabad. Older than Karimabad, less visited. The fortified village walls and the Altit Fort (about 1,000 years old) are intact.',c:'~Rs 1,600 fort entry'},{t:'15:00',a:'Karimabad bazaar - local dried apricots, walnuts, handmade hats (Hunza caps). This is the right place to buy souvenirs.',c:'Shopping'}]},
-        { label:'Evening', items:[{t:'19:00',a:'Dinner at a rooftop restaurant in Karimabad. Hunza trout (when available) or daal with chapati.',c:'Rs 600-1,200'}]},
-      ],
-      food:'Café de Hunza is the most consistent for Western food. For local, ask your guesthouse host to cook - most will for a fee.',
-      stay:'Same guesthouse as previous night.',
-      tip:'The Baltit Fort guides know the Mir family history in detail. The political stories they tell aren\'t in any guidebook.',
-    },
-    { title:'Eagle\'s Nest Viewpoint & Duikar', location:'Duikar · 2,900m · above Karimabad',
-      blocks:[
-        { label:'Morning', items:[{t:'06:30',a:'<strong>Eagle\'s Nest sunrise</strong> - hire a jeep from Karimabad the evening before (Rs 1,500-2,500 return). At dawn, the view takes in Rakaposhi, Ladyfinger Peak, Ultar Sar, and Golden Peak simultaneously.',c:'Jeep cost'},{t:'08:30',a:'<strong>Duikar village</strong> below Eagle\'s Nest - traditional apricot terraces, women harvesting (in season), old wooden homes.',c:'Free'}]},
-        { label:'Afternoon', items:[{t:'12:00',a:'Return to Karimabad. Late breakfast at a guesthouse cafe.',c:'Rs 300-700'},{t:'14:00',a:'<strong>Ganish Village</strong> - the oldest continuously inhabited village in Hunza. Centuries-old watchtowers still standing.',c:'~Rs 500 village tour'}]},
-        { label:'Evening', items:[{t:'18:30',a:'Rest evening. Sit outside. The Karakoram range turns pink at sunset from Karimabad.',c:'Free'}]},
-      ],
-      food:'Bring biscuits and water for the early morning. The Eagle\'s Nest hotel sells basic chai.',
-      stay:'Same guesthouse as previous night.',
-      tip:'Go to Eagle\'s Nest on a clear night too - the Milky Way above the peaks is accessible without any equipment from here.',
-    },
-    { title:'Borith Lake & Passu Cones Walk', location:'Passu · 2,600m · ~45km above Karimabad',
-      blocks:[
-        { label:'Morning', items:[{t:'08:00',a:'Drive from Karimabad toward Passu (~45km, 1-1.5h). The KKH north of Attabad Lake is the finest stretch of road in Pakistan.',c:'-'},{t:'09:00',a:'<strong>Passu Cones</strong> - the signature jagged peaks of upper Hunza. The classic view is from the suspension bridge at Hussaini. Walk the swaying bridge over the Hunza River (small toll, ~Rs 200).',c:'~Rs 200 toll'}]},
-        { label:'Afternoon', items:[{t:'12:00',a:'<strong>Borith Lake</strong> - a short walk above Hussaini, just south of Passu. A flat glacier-fed lake surrounded by open meadow and peaks. Migratory birds stop here.',c:'Free'},{t:'14:30',a:'Return to Karimabad via Attabad Lake. Stop at the tunnel viewpoint - the lake colour changes through the day.',c:'Free'}]},
-        { label:'Evening', items:[{t:'19:00',a:'Dinner in Karimabad.',c:'Rs 500-900'}]},
-      ],
-      food:'Passu has one or two basic guesthouses with food. Eat there for lunch - the view from the dining terrace is better than any Karimabad restaurant.',
-      stay:'Same guesthouse as previous night.',
-      tip:'The Hussaini suspension bridge sways significantly. If nervous, wait for a local to cross first and mirror their pace.',
-    },
-  ];
+/* What is realistically open, by season (spring Mar-May, summer Jun-Aug, autumn Sep-Oct, winter Nov-Feb) */
+const OPEN = {
+  babusar:   s => s === 'summer' || s === 'autumn',   // opens ~late May, closes late Oct-Nov
+  deosai:    s => s === 'summer' || s === 'autumn',   // ~mid-June to late Sep/early Oct
+  khunjerab: s => s === 'summer' || s === 'autumn',   // practical tourist window ~May-Oct
+  fairy:     s => s !== 'winter',                     // ~Apr/May to Sep/Oct
+  highHike:  s => s === 'summer' || s === 'autumn',   // Ultar, Nanga Parbat base camp
+};
 
-  const used = arr.length;
-  if (days > used + 1) {
-    const extra = days - used - 1;
-    for (let i=0; i<extra; i++) {
-      const opt = extraDayOptions[i % extraDayOptions.length];
-      arr.push({ ...opt, estCost: style==='budget'?'Rs 5,000-8,000':style==='luxury'?'Rs 45,000+':'Rs 15,000-22,000' });
-    }
-  }
+function _fs(base, foodKey) {
+  const p = PLACES[base];
+  return p ? { food: p.food[foodKey] || p.food.mid, stay: p.stay[foodKey] || p.stay.mid } : { food:'', stay:'' };
+}
 
-  // Last day: departure
-  const lastLoc = (entry==='fly-skardu') ? 'Skardu Airport' : 'Gilgit Airport';
-  const departure = (entry==='road-kkh'||entry==='road-babusar') ? 'Long drive back to Islamabad (leave before dawn for 12-16h)' : `Morning flight from ${lastLoc} to Islamabad`;
-  arr.push({ title:'Departure Day', location:lastLoc, estCost:'Flight/drive',
+/* ── Day library. Each returns a fresh day object. ── */
+const DAY = {
+  /* Arrivals */
+  arriveGilgit: (fk) => Object.assign(mkDay('Arrive in Gilgit','Gilgit City · ~1,500m','Flight + day','gilgit',fk,
+    'Gilgit airport is tiny. Bags and exit take under 20 minutes. Taxis to town: Rs 200-400, agree the fare before getting in.'), { type:'arrival', base:'gilgit' }),
+
+  arriveSkardu: (fk) => Object.assign(mkDay('Arrive in Skardu','Skardu · 2,228m','Flight + day','skardu',fk,
+    'The approach over the Karakoram is one of the great flights anywhere. Ask for a window seat. Take the first afternoon slowly - Skardu is at 2,228m.'), { type:'arrival', base:'skardu' }),
+
+  isbToChilas: (fk, style) => ({ title:'Islamabad to Chilas', location:'Chilas · 1,250m · ~450km · 10-13h', estCost:'Drive day', type:'arrival', base:'chilas',
     blocks:[
-      { label:'Morning', items:[{t:'05:30',a:'Pack the night before. GB flights are early and often moved earlier without notice.',c:'-'},{t:'06:00',a:departure,c:'-'},{t:'07:00',a:'<strong>Last mountain breakfast</strong>. Look at the peaks one more time.',c:'Priceless'}]},
-      { label:'Before You Go', items:[{t:'',a:'<strong>Things to bring home</strong>: dried apricots (Rs 400-800/kg), Hunza dark honey (Rs 800-1,500/jar), Hunza toffee (Rs 200 a bag), local walnut oil.',c:''},{t:'',a:'All available in Karimabad bazaar or Skardu bazaar.',c:''}]},
+      _B('Morning',[_I('06:00','Leave Islamabad early - you want to cross Kohistan in daylight. Besham is the first real stop (4-5h in) for fuel and food.','-'),_I('09:00','<strong>Besham</strong> - the gorge narrows and the Indus runs fast and milky.','-')]),
+      _B('Afternoon',[_I('13:00','<strong>Kohistan</strong> - drive without unnecessary stops. Conservative area. Stay on the KKH.','-'),_I('16:00','<strong>Arrive Chilas</strong>. Check in, then the <strong>Chilas rock carvings</strong> along the Indus, 10 minutes from the bazaar.','Free')]),
+      _B('Evening',[_I('19:00','Dinner in Chilas bazaar - basic but filling. Conservative town: dress modestly.','Rs 400-700')]),
     ],
-    food: 'Light breakfast at your guesthouse. Skip the heavy meal before a flight.',
-    stay: 'Checkout.',
-    tip: 'If your flight cancels (common in Gilgit), you\'ll need the KKH backup. NATCO bus departs Gilgit ~5pm daily for Islamabad (~Rs 3,800-6,000 in 2026, 14-18h). Book on the day.',
-  });
+    food:'Basic dhabas on the main road. Daal, roti and chai is the reliable order.',
+    stay: style==='luxury' ? 'PTDC Motel Chilas - confirm the 2026 rate' : 'Simple hotels on the KKH in Chilas - confirm the 2026 rate',
+    tip:'Chilas is a logistics stop: arrive before dark, leave at dawn. The UK FCDO advises against all travel on the KKH Mansehra-Chilas section, and protests have blocked the road at Chilas for days in 2026. Foreigners following that advice fly in or use Babusar (summer and autumn only).' }),
 
-  return arr.slice(0, days);
+  isbToNaran: (fk) => ({ title:'Islamabad to Naran', location:'Naran · 2,409m · ~270-283km · 6-9h', estCost:'Drive day', type:'arrival', base:'naran',
+    blocks:[
+      _B('Morning',[_I('08:00','Leave Islamabad. Abbottabad is a good breakfast stop (about 1.5h).','Rs 400-700'),_I('10:30','<strong>Balakot</strong> - the start of the Kaghan Valley. The Kunhar River appears beside the road.','-')]),
+      _B('Afternoon',[_I('13:00','<strong>Arrive Naran</strong>. Touristy, and that is fine - the scenery starts just outside town.','-'),_I('15:00','<strong>Kunhar River walk</strong> south of town.','Free')]),
+      _B('Evening',[_I('19:00','<strong>Naran bazaar dinner</strong> - fresh trout is what Naran is known for.','Rs 800-1,500')]),
+    ],
+    food: PLACES.naran.food[fk] || PLACES.naran.food.mid, stay: PLACES.naran.stay[fk] || PLACES.naran.stay.mid,
+    tip:'Book Naran ahead in July and August - the main road becomes a car park in peak season.' }),
+
+  saifulMuluk: (fk) => Object.assign(mkDay('Lake Saiful Muluk & Lulusar','Upper Kaghan · 3,224-3,440m','Jeep day','naran',fk,
+    'Go to Saiful Muluk before 9am. The colour and reflections are best in the first two hours after dawn; by 11am it is crowded.'), { base:'naran' }),
+
+  babusar: (fk, endAt) => {
+    const toChilas = endAt === 'chilas';
+    const g = _fs(toChilas ? 'naran' : 'gilgit', fk);
+    return { title: toChilas ? 'Babusar Pass to Chilas' : 'Babusar Pass to Gilgit', location: toChilas ? 'Babusar Top · 4,173m → Chilas' : 'Babusar Top · 4,173m → Chilas → Gilgit',
+      type:'peak', base: toChilas ? 'chilas' : 'gilgit',
+      blocks:[
+        _B('Morning',[_I('06:00','Early start from Naran. The ~65km to Babusar Top takes about 2h. The pass is daylight-only.','-'),_I('08:30','<strong>Babusar Top (4,173m)</strong> - Himalaya to the south, Karakoram to the north. Allow an hour at the top.','Free')]),
+        _B('Afternoon', toChilas
+          ? [_I('09:30','<strong>Descend to Chilas</strong> - ~110km, 3-4h, from alpine meadow to desert gorge.','-'),_I('14:00','Check in, then the <strong>Chilas rock carvings</strong> along the Indus.','Free')]
+          : [_I('09:30','<strong>Descend to Chilas</strong> - ~110km, 3-4h, from alpine meadow to desert gorge.','-'),_I('13:30','Lunch in Chilas, then on up the KKH.','Rs 400-700'),_I('17:00','<strong>Arrive Gilgit</strong> (about 3h from Chilas).','-')]),
+        _B('Evening',[_I('19:00', toChilas ? 'Early night in Chilas - tomorrow starts at dawn.' : 'Gilgit bazaar and a proper dinner.','Rs 400-700')]),
+      ],
+      food: toChilas ? 'Basic dhabas in Chilas - daal, roti, chai.' : g.food,
+      stay: toChilas ? 'Simple hotels in Chilas - confirm the 2026 rate' : g.stay,
+      tip:'The Babusar road is steep (brake failure causes most accidents) and snow can shut it at short notice. If you would rather not drive it, Naran jeeps run to Babusar Top (official 2026 fare Rs 12,000 return).' };
+  },
+
+  /* Transfers between bases */
+  chilasToGilgit: (fk) => ({ title:'Chilas to Gilgit', location:'KKH · ~3h', type:'transit', base:'gilgit',
+    blocks:[
+      _B('Morning',[_I('07:00','Leave Chilas up the KKH. Nanga Parbat appears to the south-east near Raikot Bridge on a clear morning.','-'),_I('09:00','<strong>Junction of three mountain ranges</strong> viewpoint near Jaglot - where the Himalaya, Karakoram and Hindu Kush meet.','Free')]),
+      _B('Afternoon',[_I('11:00','<strong>Arrive Gilgit</strong>. Lunch, then <strong>Kargah Buddha</strong> - a 7th-century rock carving 10km from town.','Free'),_I('15:00','<strong>Gilgit bazaar</strong> - dried apricots, honey, Hunza toffee.','Shopping')]),
+      _B('Evening',[_I('17:30','The old and new <strong>suspension bridges</strong> over the Gilgit River at golden hour.','Free')]),
+    ], ..._fs('gilgit', fk), tip:'Fill up with fuel and cash in Gilgit - ATMs thin out further north.' }),
+
+  chilasToKarimabad: (fk) => ({ title:'Chilas to Karimabad', location:'KKH · Chilas → Gilgit → Hunza · 5-6h', type:'transit', base:'hunza',
+    blocks:[
+      _B('Morning',[_I('07:00','Leave Chilas early. Stop at the <strong>junction of three mountain ranges</strong> viewpoint near Jaglot.','Free'),_I('10:00','Through Gilgit - fuel, cash and lunch supplies.','-')]),
+      _B('Afternoon',[_I('12:30','<strong>Rakaposhi viewpoint</strong> at Ghulmet - tea with Rakaposhi (7,788m) filling the view.','Tea'),_I('14:30','<strong>Arrive Karimabad</strong> and check in.','-')]),
+      _B('Evening',[_I('18:00','Sunset over the Hunza valley from your guesthouse or the lanes below Baltit Fort.','Free')]),
+    ], ..._fs('hunza', fk), tip:'Hunza guesthouses fill up in blossom season (April) and autumn (late October). Book a few days ahead.' }),
+
+  gilgitToKarimabad: (fk) => ({ title:'Gilgit to Karimabad', location:'Gilgit → Hunza · ~100km · 2-3h', type:'transit', base:'hunza',
+    blocks:[
+      _B('Morning',[_I('08:30','Leave Gilgit up the KKH.','-'),_I('10:00','<strong>Rakaposhi viewpoint</strong> at Ghulmet - tea with Rakaposhi (7,788m) filling the view.','Tea')]),
+      _B('Afternoon',[_I('12:00','Arrive Karimabad, check in, lunch.','Rs 500-900'),_I('14:30','<strong>Baltit Fort</strong> - 700+ years old, on UNESCO\'s Tentative List. Foreigners ~Rs 2,000 with a guided tour (2026, confirm), less for Pakistanis. Allow 1.5h.','~Rs 2,000'),_I('16:30','<strong>Karimabad bazaar</strong> - Hunza honey, dried apricots, woollen caps.','Shopping')]),
+      _B('Evening',[_I('18:00','Sunset from the lanes below the fort as the peaks turn pink.','Free'),_I('19:30','Dinner: harissa, chapshoro or daal with local bread.','Rs 500-900')]),
+    ], ..._fs('hunza', fk), tip:'Don\'t skip the Rakaposhi stop - it is one of the most direct views of a 7,000m peak from any road in the world.' }),
+
+  backToGilgit: (fk) => ({ title:'Back to Gilgit', location:'Hunza → Gilgit · 2-3h', type:'transit', base:'gilgit',
+    blocks:[
+      _B('Morning',[_I('08:30','Leave Karimabad down the KKH. Stop at the Rakaposhi viewpoint if clouds hid it on the way up.','-')]),
+      _B('Afternoon',[_I('12:00','<strong>Kargah Buddha</strong> - 7th-century rock carving, 10km from Gilgit.','Free'),_I('14:00','<strong>Gilgit bazaar</strong> - the best place in GB to stock up.','Shopping')]),
+      _B('Evening',[_I('17:30','The Gilgit River <strong>suspension bridges</strong> at golden hour.','Free'),_I('19:00','Dinner in town.','Rs 400-900')]),
+    ], ..._fs('gilgit', fk), tip:'Gilgit is the hub for jeeps to Fairy Meadows, Naltar and Skardu - sort tomorrow\'s transport this evening.' }),
+
+  toSkardu: (fk, from) => {
+    const loc = { gilgit:'Gilgit → Skardu · ~200km · 4-5h', hunza:'Karimabad → Skardu · ~300km · 7-8h', chilas:'Chilas → Skardu · via Jaglot · 6-7h' }[from] || 'Drive to Skardu';
+    const leave = { gilgit:'07:00', hunza:'06:00', chilas:'06:30' }[from] || '07:00';
+    return { title: from === 'hunza' ? 'Long drive to Skardu' : 'Drive to Skardu', location: loc, type:'transit', base:'skardu',
+      blocks:[
+        _B('Morning',[_I(leave,`Leave ${BASE_NAME[from] || 'early'}. The Skardu road (S-1) leaves the KKH at Jaglot and follows the Indus gorge.`,'-'),_I('', '<strong>Junction of three mountain ranges</strong> viewpoint near Jaglot - Himalaya, Karakoram and Hindu Kush meet here.','Free')]),
+        _B('Afternoon',[_I('','Lunch on the road, then the narrow Indus gorge - some of the most dramatic road engineering in Pakistan.','Rs 400-700'),_I('','<strong>Arrive Skardu</strong>. Check in.','-')]),
+        _B('Evening',[_I('18:30','Easy evening in Skardu bazaar. Try mamtu (Balti dumplings).','Rs 500-900')]),
+      ], ..._fs('skardu', fk),
+      tip:'In late 2026 the S-1 still has flood-damaged sections (diversions and a Bailey bridge in the first 25km). Allow 1-2h extra, and don\'t drive it after dark.' + (from === 'hunza' ? ' This is a very long day - break it with a night in Gilgit if you can spare one.' : '') };
+  },
+
+  skarduToGilgit: (fk) => ({ title:'Skardu to Gilgit', location:'Skardu → Gilgit · ~200km · 4-5h', type:'transit', base:'gilgit',
+    blocks:[
+      _B('Morning',[_I('07:00','Leave Skardu down the Indus gorge on the S-1. There are no Skardu-Gilgit flights - this is a road day.','-')]),
+      _B('Afternoon',[_I('11:30','<strong>Junction of three mountain ranges</strong> viewpoint near Jaglot.','Free'),_I('13:00','<strong>Arrive Gilgit</strong>. Lunch, then Gilgit bazaar.','Rs 400-700')]),
+      _B('Evening',[_I('17:30','The Gilgit River suspension bridges at golden hour.','Free')]),
+    ], ..._fs('gilgit', fk),
+    tip:'Flood-damaged sections of the S-1 still add 1-2h in late 2026. Start early and don\'t plan anything fixed for the afternoon.' }),
+
+  /* Hunza */
+  attabad: (fk) => Object.assign(mkDay('Attabad Lake, Passu & Hussaini','Upper Hunza (Gojal) · 2,560-2,600m','','attabad',fk,
+    'Drive the Attabad tunnels slowly - each window frames the lake differently. If you want to stay up in Gojal, Passu guesthouses are simple but the views are unbeatable.'), { base:'hunza' }),
+
+  khunjerab: (fk) => ({ title:'Khunjerab Pass day trip', location:'Karimabad → Khunjerab · 4,693m · 3-5h each way', type:'peak', base:'hunza', placeKey:'attabad',
+    blocks:[
+      _B('Morning',[_I('06:30','Early start up the KKH through Passu and Sost (~150-170km). Carry your passport or CNIC for the checkpoints.','-'),_I('09:00','<strong>Sost</strong> - last fuel and tea. Khunjerab National Park fee at the park gate (confirm the current rate).','Park fee')]),
+      _B('Afternoon',[_I('11:30','<strong>Khunjerab Pass (4,693m)</strong> - the Pakistan-China border on the highest paved crossing in the world. Keep it to about an hour at this altitude.','-'),_I('13:00','Head down. Watch for marmots and yaks on the high slopes.','Free')]),
+      _B('Evening',[_I('17:30','Back in Hunza. Early night - this is a long day in the car.','-')]),
+    ],
+    food:'Pack water and snacks. Tea and simple food in Sost.', stay: _fs('hunza', fk).stay,
+    tip:'You go from 2,500m to 4,693m and back in a day. Walk slowly at the top, and turn back if you get a strong headache. Landslides closed the Sost-Khunjerab road in September 2026 - check road status the evening before.' }),
+
+  eaglesNest: (fk) => ({ title:'Eagle\'s Nest sunrise, Duikar & Ganish', location:'Duikar · ~2,900m · above Karimabad', type:'peak', base:'hunza', placeKey:'hunza',
+    blocks:[
+      _B('Morning',[_I('05:30','<strong>Eagle\'s Nest sunrise</strong> - book a jeep the evening before (~Rs 1,500-2,500 return, confirm). Rakaposhi, Ladyfinger, Ultar Sar and Golden Peak catch first light together.','Jeep fare'),_I('08:30','<strong>Duikar village</strong> - apricot terraces and old wooden houses below the viewpoint.','Free')]),
+      _B('Afternoon',[_I('12:00','Back to Karimabad for a late breakfast-lunch.','Rs 300-700'),_I('14:00','<strong>Ganish</strong> - Hunza\'s oldest settlement, with old watchtowers and carved mosques. Pay for a local guide at the village.','Small fee')]),
+      _B('Evening',[_I('18:30','Quiet evening. The Karakoram turns pink at sunset from Karimabad.','Free')]),
+    ], ..._fs('hunza', fk),
+    tip:'On a clear night, go back up to Eagle\'s Nest after dark - the Milky Way over the peaks needs no equipment.' }),
+
+  altit: (fk) => ({ title:'Altit Fort & Karimabad lanes', location:'Altit & Karimabad · ~2,500m', base:'hunza', placeKey:'hunza',
+    blocks:[
+      _B('Morning',[_I('09:00','<strong>Altit Fort</strong> - about 1,000 years old (11th century), the oldest fort in GB. Non-locals ~Rs 1,600 with a guide (confirm). Quieter and more atmospheric than Baltit.','~Rs 1,600'),_I('10:30','<strong>Altit village</strong> - narrow lanes around the fort, then walk back toward Karimabad along the irrigation channel.','Free')]),
+      _B('Afternoon',[_I('13:00','Lunch in Karimabad.','Rs 500-900'),_I('14:30','<strong>Karimabad old lanes</strong> below Baltit Fort - stone walls, wooden houses and water channels. Largely empty of tourists.','Free')]),
+      _B('Evening',[_I('19:00','Rooftop dinner in Karimabad - Hunza trout when available.','Rs 600-1,200')]),
+    ], ..._fs('hunza', fk),
+    tip:'Fort guides know the Mir family history in detail. Ask them the questions guidebooks don\'t answer.' }),
+
+  ultar: (fk) => ({ title:'Ultar Meadows hike', location:'Karimabad → Ultar Meadow · gain ~900m · ~4h return', type:'peak', base:'hunza', placeKey:'hunza',
+    blocks:[
+      _B('Morning',[_I('07:30','Start from behind Baltit Fort and follow the channel up the Ultar gorge.','Free'),_I('10:00','<strong>Ultar Meadow</strong> - shepherd huts beneath the Ultar glacier, with Ultar Sar and Ladyfinger straight above.','Tea at the huts')]),
+      _B('Afternoon',[_I('12:00','Walk back down to Karimabad.','-'),_I('14:30','Late lunch and a slow afternoon.','Rs 500-900')]),
+      _B('Evening',[_I('19:00','Dinner in Karimabad.','Rs 500-900')]),
+    ], ..._fs('hunza', fk),
+    tip:'Start early, carry water, and don\'t linger below the gorge walls - rockfall is real. Hire a local guide if you are not confident on steep ground.' }),
+
+  shimshal: (fk) => ({ title:'Shimshal Valley', location:'Passu → Shimshal · long jeep road', type:'peak', base:'hunza', placeKey:'attabad',
+    blocks:[
+      _B('Morning',[_I('07:00','Leave early for Passu, where the Shimshal road turns off the KKH. Hire a local jeep and driver - the road climbs a narrow gorge with rough, single-track stretches. Allow 3h or more each way (confirm locally).','Jeep hire')]),
+      _B('Afternoon',[_I('12:00','<strong>Shimshal village</strong> - a Wakhi community with its own dialect and traditions, fields and stone houses ringed by high peaks. Walk the village and take tea with a host family.','Tea')]),
+      _B('Evening',[_I('18:00','Stay overnight in a Shimshal family guesthouse - far better than a rushed return in the dark.','-')]),
+    ],
+    food:'Home-cooked Wakhi food at the guesthouse. Bring snacks for the road.', stay:'Shimshal family guesthouse - basic, confirm in advance. Or return to Passu.',
+    tip:'Until 2003 Shimshal had no road. It still feels remote. Treks beyond the village (the Shimshal passes) need a permit, a licensed operator and a guide.' }),
+
+  /* Skardu */
+  skarduTown: (fk) => Object.assign(mkDay('Skardu: Kharpocho, Satpara & Katpana','Skardu · 2,228m','','skardu',fk,
+    'Katpana is often skipped because a cold desert sounds odd. Don\'t skip it - dunes in front of Karakoram peaks look like nowhere else.'), { base:'skardu' }),
+  shigar: (fk) => Object.assign(mkDay('Shigar Valley','Shigar · 2,300m · ~45km from Skardu','','shigar',fk,
+    'Shigar Fort is worth a visit even if you\'re not staying. Ask politely at reception - non-guests can usually look around over tea.'), { base:'skardu' }),
+  deosai: (fk, season) => Object.assign(mkDay('Deosai Plains','Deosai · ~4,100m · 2-2.5h from Skardu','','deosai',fk,
+    'You spend hours above 4,000m. Go slowly, drink water, and descend if you get a serious headache or nausea.' + (season === 'autumn' ? ' Deosai usually closes for snow by late September or early October - confirm it is still open.' : '')), { type:'peak', base:'skardu' }),
+  kachura: (fk) => ({ title:'Shangrila & the Kachura Lakes', location:'Kachura · 2,344m · ~20km from Skardu', base:'skardu', placeKey:'skardu',
+    blocks:[
+      _B('Morning',[_I('09:00','<strong>Shangrila Resort</strong> on Lower Kachura Lake - walk the grounds and see the old aircraft cafe. Day entry ~Rs 1,000 (confirm).','~Rs 1,000'),_I('10:30','<strong>Lower Kachura Lake</strong> shoreline walk.','Free')]),
+      _B('Afternoon',[_I('13:00','<strong>Upper Kachura Lake</strong>, a few minutes further - smaller and quieter, with clearer water.','Free'),_I('15:00','Back to Skardu for a slow afternoon.','-')]),
+      _B('Evening',[_I('19:00','Dinner in Skardu.','Rs 500-900')]),
+    ], ..._fs('skardu', fk),
+    tip:'Upper Kachura is almost always quieter than Lower Kachura. It is worth the short extra drive.' }),
+  khaplu: (fk) => ({ title:'Khaplu Valley', location:'Skardu → Khaplu · ~103km · 3-4h', type:'peak', base:'skardu', placeKey:'skardu',
+    blocks:[
+      _B('Morning',[_I('07:30','Leave Skardu east along the Shyok River. The valley walls close in and the river runs milky from glacier melt.','-'),_I('11:00','<strong>Khaplu Palace</strong> - the restored royal residence, now a heritage hotel. Non-guests can usually visit for a small fee (confirm).','Small fee')]),
+      _B('Afternoon',[_I('13:00','<strong>Chaqchan Mosque</strong> - one of Baltistan\'s oldest mosques, in wood and stone. Ask before entering.','Free'),_I('14:30','Walk Khaplu\'s village lanes and orchards.','Free')]),
+      _B('Evening',[_I('18:30','Stay the night in Khaplu, or drive 3-4h back to Skardu.','-')]),
+    ],
+    food:'Eat in Khaplu - the palace restaurant if you want a treat.', stay: fk === 'luxury' ? 'Serena Khaplu Palace (confirm the rate)' : 'Guesthouses in Khaplu - confirm the 2026 rate - or return to Skardu',
+    tip:'Khaplu deserves a night. A same-day return means 7h in the car for a few hours on the ground.' }),
+  kharmang: (fk) => ({ title:'Manthokha Waterfall & Kharmang', location:'Kharmang · ~80km from Skardu along the Indus', base:'skardu', placeKey:'skardu',
+    blocks:[
+      _B('Morning',[_I('07:30','Early start along the Indus road into Kharmang.','-'),_I('09:30','<strong>Manthokha Waterfall</strong> - a tall fall in a narrow canyon, a short walk from the road.','Small fee')]),
+      _B('Afternoon',[_I('12:00','Lunch in Kharmang - basic but authentic.','Rs 400-700'),_I('14:00','Drive back to Skardu.','-')]),
+      _B('Evening',[_I('18:30','Rest and sunset from your guesthouse.','Free')]),
+    ], ..._fs('skardu', fk),
+    tip:'Kharmang is completely off the main tourist circuit - you are unlikely to see other visitors.' }),
+
+  /* Fairy Meadows */
+  fairyIn: (fk, from, season) => Object.assign(mkDay('Fairy Meadows: jeep and hike in','Raikot Bridge → Tato → 3,300m','','fairy',fk,
+    (from === 'chilas' ? 'Raikot Bridge is on the KKH north of Chilas - leave at first light.' : 'Raikot Bridge is ~80km (about 2h) from Gilgit - leave Gilgit by 05:00 to be on the jeep by 07:00.') +
+    ' The jeep track scares every first-timer. The drivers do it daily - look at the view, not the edge.' + (season === 'spring' ? ' In spring, check the track and lodges are open before you go (usually from April or May).' : '')), { type:'peak', base:'fairy' }),
+  fairyBC: (fk) => ({ title:'Nanga Parbat base camp hike', location:'Fairy Meadows → base camp · ~3,900m', type:'peak', base:'fairy', placeKey:'fairy',
+    blocks:[
+      _B('Morning',[_I('05:30','Sunrise on Nanga Parbat (8,126m) from the meadow.','Free'),_I('07:00','Walk up through the forest past Beyal toward base camp - about 3h and ~600m of gain.','Free')]),
+      _B('Afternoon',[_I('11:00','<strong>Base camp viewpoint</strong> under the Raikot face and glacier. Lunch with the biggest wall in the world above you.','Packed lunch'),_I('13:00','Walk back down to the meadow.','-')]),
+      _B('Evening',[_I('18:00','Sunset on the face from the meadow, then stars.','Free')]),
+    ], ..._fs('fairy', fk),
+    tip:'Ask your lodge for a packed lunch the night before. Turn around by 1pm whatever happens - afternoon cloud rolls in fast.' }),
+  fairyOut: (fk) => ({ title:'Fairy Meadows down to Gilgit', location:'Meadow → Tato → Raikot Bridge → Gilgit', type:'transit', base:'gilgit', placeKey:'fairy',
+    blocks:[
+      _B('Morning',[_I('05:30','Last sunrise on Nanga Parbat from the meadow.','Free'),_I('08:30','Hike down to Tato (~5km). Easier on the lungs than the way up, harder on the knees.','-')]),
+      _B('Afternoon',[_I('11:00','Jeep Tato → Raikot Bridge (~2h) - your booked return jeep.','Included in return fare'),_I('13:30','Raikot Bridge, then up the KKH to Gilgit (~2h).','-')]),
+      _B('Evening',[_I('17:00','Arrive Gilgit. Hot shower, proper dinner.','Rs 400-900')]),
+    ], ..._fs('gilgit', fk),
+    tip:'Fix your return jeep time with the driver on the way up. Jeeps are union-run with fixed fares (~Rs 16,000-22,500 return per jeep).' }),
+
+  /* Hidden valleys from Gilgit */
+  naltar: (fk, season) => ({ title:'Naltar Valley day trip', location:'Gilgit → Naltar · ~35-40km · 2-3h each way', type:'peak', base:'gilgit', placeKey:'gilgit',
+    blocks:[
+      _B('Morning',[_I('07:30','Jeep from Gilgit. The last ~14km is rough - 4x4 only.','Jeep hire'),_I('10:00','<strong>Naltar</strong> - pine forest, meadows and, in winter, the ski slopes.','Free')]),
+      _B('Afternoon', season === 'winter'
+        ? [_I('11:00','Winter in Naltar is about snow: the ski area and snowbound forest. The lakes track is usually closed.','Varies'),_I('14:00','Picnic lunch, then start back before the light goes.','-')]
+        : [_I('11:00','<strong>Naltar Lakes</strong> (~3,050-3,150m) - clear lakes in the forest. Jeep or walk the last stretch.','Free'),_I('14:00','Picnic lunch by the water.','-')]),
+      _B('Evening',[_I('17:30','Back in Gilgit.','-')]),
+    ], ..._fs('gilgit', fk),
+    tip:'Naltar is worth a night if you have one: the lakes are at their best early in the morning, before the day-trippers arrive.' }),
+
+  /* Flexible days */
+  slow: (fk, base, n) => {
+    const name = BASE_NAME[base] || 'town';
+    const ideas = {
+      hunza:['Walk the irrigation channel above Karimabad at your own pace.','Café hopping in Karimabad and a long lunch with a view.','Revisit a favourite viewpoint in different light.'],
+      skardu:['Skardu bazaar for gems and dried fruit - sellers deal directly with local miners.','A slow morning at Satpara Lake.','Sunset from Kharpocho Fort above the Indus.'],
+      gilgit:['Gilgit bazaar and the bridges.','A morning at Kargah, an afternoon off.','Ask locally about a polo match at the Gilgit ground.'],
+    }[base] || ['Rest and explore on foot.','Ask your host what is happening locally.','Catch up on sleep.'];
+    return { title:`Slow day in ${name}`, location:`${name} · flexible`, type:'rest', base, placeKey: base,
+      blocks:[ _B('Ideas', ideas.map(a => _I('', a, ''))) ], ..._fs(base, fk),
+      tip: ['Slack in the plan is not wasted - it is what lets you wait out a closed road or a rainy day.','Use this day to rest your legs and lungs at altitude.','Swap this for a place you want more time in - tap “Swap”.'][n % 3] };
+  },
+  buffer: (fk, base, airport) => ({ title:'Buffer day (flight backup)', location:`${BASE_NAME[base] || ''} · flexible`, type:'rest', base, placeKey: base,
+    blocks:[ _B('Why this day is here',[
+      _I('',`Flights out of ${airport} are often cancelled for weather. If yours is, this is your rebooking day - or the day you start the road journey south.`,''),
+      _I('','If everything runs on time, it is a free day: revisit a favourite place or rest.',''),
+    ])], ..._fs(base, fk),
+    tip:'Don\'t book an international connection in Islamabad for the same day as a GB flight.' }),
+
+  /* Exits */
+  flyOut: (fk, base, airport) => {
+    const far = base !== (airport === 'Skardu' ? 'skardu' : 'gilgit');
+    return { title:'Departure day', location:`${airport} Airport`, estCost:'Flight', type:'transit', base,
+      blocks:[
+        _B('Morning', [
+          ...(far ? [_I('05:00',`Leave ${BASE_NAME[base]} for ${airport} airport (Karimabad → Gilgit is 2-3h). Pack the night before.`,'-')] : [_I('05:30','Pack the night before. GB flights are early and sometimes moved earlier at short notice.','-')]),
+          _I('', `Morning flight ${airport} → Islamabad.`,'-'),
+        ]),
+        _B('Before you go',[_I('','<strong>Take home</strong>: dried apricots, Hunza or Baltistani honey, walnut oil, Hunza toffee.','')]),
+      ],
+      food:'Light breakfast. Skip the heavy meal before a mountain flight.', stay:'Checkout.',
+      tip: airport === 'Gilgit'
+        ? 'If the flight cancels (common in Gilgit), the road backup is the NATCO bus to Rawalpindi (~Rs 3,800-6,000, 14-18h) or a hired car.'
+        : 'If the flight cancels, the road backup is the NATCO bus to Rawalpindi (~Rs 5,500-6,200, 18-24h) or a hired car via Gilgit.' };
+  },
+  roadOut1: (fk, base, season) => {
+    const loc = { hunza:'Karimabad → Chilas · 5-6h', skardu:'Skardu → Chilas · 6-7h', gilgit:'Gilgit → Chilas · ~3h' }[base] || 'Drive south to Chilas';
+    return { title:'Heading south: to Chilas', location: loc, estCost:'Drive day', type:'transit', base:'chilas',
+      blocks:[
+        _B('Morning',[_I('07:00',`Leave ${BASE_NAME[base] || ''} for the KKH south.`,'-')]),
+        _B('Afternoon',[_I('','Lunch on the road. Arrive Chilas mid-afternoon and rest.','Rs 400-700')]),
+        _B('Evening',[_I('19:00','Early dinner and early night - tomorrow is the long one.','Rs 400-700')]),
+      ],
+      food:'Basic dhabas in Chilas - daal, roti, chai.', stay:'Simple hotels in Chilas - confirm the 2026 rate',
+      tip: OPEN.babusar(season) ? 'Babusar is open in summer and autumn: Chilas → Babusar → Naran is the scenic alternative home (overnight in Naran, then 6-9h to Islamabad). Daylight only.' : 'Babusar is closed this time of year, so the way home is the KKH.' };
+  },
+  roadOut2: () => ({ title:'Chilas to Islamabad', location:'KKH · ~450km · 10-13h', estCost:'Drive day', type:'transit', base:'isb',
+    blocks:[
+      _B('Morning',[_I('05:30','Leave Chilas at first light so you clear Kohistan in daylight.','-')]),
+      _B('Afternoon',[_I('','Besham for lunch and fuel, then down through Mansehra and Abbottabad.','Rs 400-700')]),
+      _B('Evening',[_I('','Arrive Islamabad.','-')]),
+    ],
+    food:'Besham is the best lunch stop.', stay:'Home, or a hotel in Islamabad.',
+    tip:'The UK FCDO advises against all travel on the KKH Mansehra-Chilas section. If that applies to you, fly out of Gilgit or Skardu instead.' }),
+};
+
+/* Extra days per region, in priority order for each travel style */
+function regionExtras(region, style, season, hasHidden) {
+  if (region === 'hunza') {
+    const all = {
+      khunjerab: OPEN.khunjerab(season) ? 'khunjerab' : null,
+      eagle: 'eaglesNest', altit: 'altit',
+      ultar: (style === 'adventure' || style === 'photography') && OPEN.highHike(season) ? 'ultar' : null,
+      shimshal: hasHidden ? 'shimshal' : null,
+    };
+    const order = {
+      photography:['shimshal','eagle','khunjerab','ultar','altit'],
+      adventure:['shimshal','ultar','khunjerab','eagle','altit'],
+      family:['shimshal','altit','eagle','khunjerab'],
+      luxury:['shimshal','altit','eagle','khunjerab'],
+    }[style] || ['shimshal','khunjerab','eagle','altit','ultar'];
+    return order.map(k => all[k]).filter(Boolean);
+  }
+  if (region === 'skardu') {
+    const order = (style === 'family' || style === 'luxury') ? ['deosai','kachura','khaplu'] : ['deosai','khaplu','kachura','kharmang'];
+    return order.filter(k => k !== 'deosai' || OPEN.deosai(season));
+  }
+  if (region === 'fairy') return (style === 'adventure' || style === 'photography') && OPEN.highHike(season) ? ['fairyBC'] : [];
+  return [];
+}
+
+/*
+ * planTrip(opts) → { days:[...], warnings:[...], route:[...], exitAirport, entry, regions }
+ * opts: { entry, style, days, regions:[], season, foodKey, origin }
+ */
+function planTrip(opts) {
+  const { style, season, foodKey:fk } = opts;
+  const N = Math.max(1, opts.days|0);
+  const warnings = [];
+  let entry = opts.entry;
+
+  // Babusar only exists in summer and autumn
+  if (entry === 'road-babusar' && !OPEN.babusar(season)) {
+    entry = 'road-kkh';
+    warnings.push(`<strong>Babusar Pass is closed in ${season}</strong> (it opens around late May and shuts for snow in late October or November). This plan uses the KKH via Chilas instead.`);
+  }
+  const flying = entry === 'fly-gilgit' || entry === 'fly-skardu';
+
+  // Regions the season allows
+  let regions = [...new Set(opts.regions)];
+  if (regions.includes('fairy') && !OPEN.fairy(season)) {
+    regions = regions.filter(r => r !== 'fairy');
+    warnings.push('<strong>Fairy Meadows is snowbound in winter</strong> - the jeep track and lodges run roughly April/May to September/October - so it has been left out.');
+  }
+  const hasHidden = regions.includes('hidden');
+  // "Hidden valleys" live inside other regions: Naltar from Gilgit, Shimshal from Hunza
+  let stops = regions.filter(r => r !== 'hidden');
+  if (hasHidden && !stops.length) stops = ['naltar'];
+  else if (hasHidden && !stops.includes('hunza')) stops.push('naltar');
+  if (!stops.length) stops = [entry === 'fly-skardu' ? 'skardu' : 'hunza'];
+
+  // Geographic order from the entry point, so the route never doubles back
+  const ORDER = {
+    'fly-gilgit':   ['naltar','hunza','fairy','skardu'],
+    'fly-skardu':   ['skardu','fairy','naltar','hunza'],
+    'road-kkh':     ['fairy','skardu','naltar','hunza'],
+    'road-babusar': ['fairy','skardu','naltar','hunza'],
+  }[entry];
+
+  // Lowest priority is cut first if the days don't fit
+  const DROP = ['naltar','fairy', entry === 'fly-skardu' ? 'hunza' : 'skardu', entry === 'fly-skardu' ? 'skardu' : 'hunza'];
+
+  function assemble(stopList, withBuffer, extrasBudget) {
+    const out = [];
+    const segs = [];
+    let base;
+    const push = (d, seg) => { d.estCost = d.estCost || null; out.push(d); if (seg) seg.days.push(d); base = d.base || base; };
+
+    // Entry
+    const entrySeg = { region:'entry', days:[], extras:[] };
+    if (entry === 'fly-gilgit') push(DAY.arriveGilgit(fk), entrySeg);
+    else if (entry === 'fly-skardu') push(DAY.arriveSkardu(fk), entrySeg);
+    else if (entry === 'road-kkh') push(DAY.isbToChilas(fk, style), entrySeg);
+    else {
+      push(DAY.isbToNaran(fk), entrySeg);
+      const southNext = stopList.some(s => s === 'fairy' || s === 'skardu');
+      entrySeg.babusarIdx = 1;
+      push(DAY.babusar(fk, southNext ? 'chilas' : 'gilgit'), entrySeg);
+      entrySeg.extras = ['saifulMuluk'];
+      entrySeg.insertAt = 1;
+    }
+    segs.push(entrySeg);
+
+    const ordered = ORDER.filter(r => stopList.includes(r));
+    ordered.forEach(r => {
+      const seg = { region:r, days:[], extras: regionExtras(r, style, season, hasHidden) };
+      if (r === 'hunza') {
+        if (base === 'gilgit') push(DAY.gilgitToKarimabad(fk), seg);
+        else if (base === 'chilas') push(DAY.chilasToKarimabad(fk), seg);
+        else if (base === 'skardu') { push(DAY.skarduToGilgit(fk), seg); push(DAY.gilgitToKarimabad(fk), seg); }
+        push(DAY.attabad(fk), seg);
+      }
+      else if (r === 'skardu') {
+        if (base !== 'skardu') { push(DAY.toSkardu(fk, base), seg); push(DAY.skarduTown(fk), seg); }
+        push(DAY.shigar(fk), seg);
+      }
+      else if (r === 'fairy') {
+        if (base === 'hunza') push(DAY.backToGilgit(fk), seg);
+        else if (base === 'skardu') push(DAY.skarduToGilgit(fk), seg);
+        push(DAY.fairyIn(fk, base === 'chilas' ? 'chilas' : 'gilgit', season), seg);
+        seg.insertAt = seg.days.length;          // base camp day goes between in and out
+        push(DAY.fairyOut(fk), seg);
+      }
+      else if (r === 'naltar') {
+        if (base === 'chilas') push(DAY.chilasToGilgit(fk), seg);
+        else if (base === 'hunza') push(DAY.backToGilgit(fk), seg);
+        else if (base === 'skardu') push(DAY.skarduToGilgit(fk), seg);
+        push(DAY.naltar(fk, season), seg);
+      }
+      segs.push(seg);
+    });
+
+    // Exit
+    const exitDays = [];
+    let exitAirport = null;
+    if (flying) {
+      exitAirport = base === 'skardu' ? 'Skardu' : 'Gilgit';
+      if (withBuffer) exitDays.push(DAY.buffer(fk, base, exitAirport));
+      exitDays.push(DAY.flyOut(fk, base, exitAirport));
+    } else {
+      exitDays.push(DAY.roadOut1(fk, base, season), DAY.roadOut2());
+    }
+
+    // Fill spare days with extras, round-robin across stops (entry segment last)
+    let spare = extrasBudget;
+    const pools = segs.filter(s => s.region !== 'entry').concat(segs.filter(s => s.region === 'entry'));
+    const added = new Map(pools.map(s => [s, []]));
+    let progress = true;
+    while (spare > 0 && progress) {
+      progress = false;
+      for (const s of pools) {
+        if (spare <= 0) break;
+        const next = s.extras.shift();
+        if (!next) continue;
+        added.get(s).push(next); spare--; progress = true;
+      }
+    }
+    // Still spare: slow days in the main bases
+    const slowBases = segs.filter(s => s.region === 'hunza' || s.region === 'skardu');
+    let n = 0;
+    while (spare > 0) {
+      const s = slowBases.length ? slowBases[n % slowBases.length] : segs[segs.length - 1];
+      added.get(s).push('slow'); spare--; n++;
+    }
+
+    // Build the final day list in order
+    const final = [];
+    segs.forEach(s => {
+      const extras = (added.get(s) || []).map((k, i) => {
+        const segBase = s.region === 'entry' ? 'naran' : (s.region === 'naltar' ? 'gilgit' : (s.region === 'fairy' ? 'fairy' : s.region));
+        if (k === 'slow') return DAY.slow(fk, segBase, i);
+        if (k === 'deosai') return DAY.deosai(fk, season);
+        return DAY[k](fk, season);
+      });
+      const at = s.insertAt != null ? s.insertAt : s.days.length;
+      final.push(...s.days.slice(0, at), ...extras, ...s.days.slice(at));
+    });
+    final.push(...exitDays);
+    return { final, exitAirport, ordered };
+  }
+
+  // Work out what fits: try with a buffer day first, then without, then drop stops
+  let list = stops.slice();
+  let buffer = flying && N >= 6;
+  let res = assemble(list, buffer, 0);
+  while (res.final.length > N) {
+    if (buffer) { buffer = false; }
+    else if (list.length > 1) {
+      const drop = DROP.find(d => list.includes(d));
+      list = list.filter(x => x !== drop);
+      warnings.push(`<strong>${drop === 'naltar' ? 'Naltar' : REGION_NAME[drop]} didn't fit in ${N} days</strong>, so it has been left out. Add days to include it.`);
+    }
+    else break;
+    res = assemble(list, buffer, 0);
+  }
+  if (flying && !buffer && N >= 4) warnings.push('<strong>No spare day for flight cancellations.</strong> GB flights cancel often - if you can, add one day at the end.');
+  if (res.final.length > N) {
+    warnings.push(`<strong>This route needs at least ${res.final.length} days</strong> - you picked ${N}. The plan below is the shortest version that works. ${flying ? '' : 'Flying in and out saves about two days.'}`);
+  } else {
+    res = assemble(list, buffer, N - res.final.length);
+  }
+
+  res.final.forEach(d => { if (!d.placeKey && PLACES[d.base]) d.placeKey = d.base; });
+  if (hasHidden && !res.final.some(d => /Shimshal|Naltar/.test(d.title))) {
+    warnings.push(`<strong>No room for a hidden valley in ${N} days.</strong> Shimshal needs a spare day (ideally a night) in upper Hunza - add a day or two to include it.`);
+  }
+
+  // Cost labels
+  const pd = dailyCost[style] || 15000;
+  const cost = style==='luxury' ? 'Rs 45,000+' : style==='budget' ? 'Rs 5,000-8,000' : `Rs ${(pd/1000).toFixed(0)}k-${(pd*1.3/1000).toFixed(0)}k`;
+  res.final.forEach(d => { if (!d.estCost) d.estCost = d.type === 'transit' ? 'Drive day · ' + cost : cost; });
+
+  // Route strip: each overnight base once, in order
+  const route = ['ISB'];
+  res.final.forEach(d => { const nm = d.base === 'hunza' ? 'Hunza' : BASE_NAME[d.base]; if (nm && route[route.length-1] !== nm && d.base !== 'isb') route.push(nm); });
+  if (entry === 'road-babusar') route.splice(2, 0, 'Babusar');
+  route.push(flying ? `✈ ${res.exitAirport}` : 'ISB');
+
+  return { days: res.final, warnings, route, exitAirport: res.exitAirport, entry, regions: res.ordered };
 }
 
 function getThereRows(entry) {
@@ -2171,7 +2531,6 @@ const HERE_CONTENT = {
 };
 
 function showAlready() {
-  document.getElementById('sampleWrap').style.display = 'none';
   document.getElementById('heroWrap').style.display = 'none';
   document.getElementById('wizardWrap').classList.add('hidden');
   const aw = document.getElementById('alreadyWrap');
@@ -2217,11 +2576,8 @@ function hideAlready() {
   document.getElementById('alreadyWrap').classList.remove('active');
   document.getElementById('alreadyWrap').style.display = 'none';
   document.getElementById('alreadyPanel').classList.remove('active');
-  document.getElementById('sampleWrap').style.display = '';
-  if (!isMobile()) {
-    document.getElementById('heroWrap').style.display = 'none';
-  }
-  document.getElementById('wizardWrap').classList.add('hidden');
+  showWizard();
+  window.scrollTo({ top:0, behavior:'smooth' });
 }
 
 /* ════════════════════════════════════════════════════════
@@ -2230,16 +2586,15 @@ function hideAlready() {
 function doRestart() {
   S.entry=null; S.style=null; S.days=8; S.regions=new Set(); S.season=null;
   S.startDate=null; S.endDate=null; S.useSpecificDates=true;
-  S.wakeHour=7; S.wakeMin=30; S.groupSize='couple'; cur=0;
+  S.origin=null; S.wakeHour=6; S.wakeMin=30; S.groupSize='couple'; cur=0;
   document.querySelectorAll('.choice').forEach(c=>c.classList.remove('sel'));
   document.getElementById('resultWrap').classList.remove('active');
   document.getElementById('resultWrap').style.display='none';
   document.getElementById('result').classList.remove('active');
   document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
   document.getElementById('step-0').classList.add('active');
-  document.getElementById('wizardWrap').classList.add('hidden');
-  document.getElementById('heroWrap').style.display = isMobile() ? 'none' : '';
-  document.getElementById('sampleWrap').style.display = '';
+  document.getElementById('entryReveal').style.display = 'none';
+  showWizard();
   onDur(8); document.getElementById('durSlider').value=8;
   document.getElementById('budgetAlert').innerHTML='';
   document.getElementById('durFlex').style.display='none';
@@ -2257,9 +2612,10 @@ function doRestart() {
    WHATSAPP SHARE
 ════════════════════════════════════════════════════════ */
 function shareWhatsApp() {
-  const title = document.getElementById('rTitle').textContent.replace(/\n/g,' ');
+  const title = document.getElementById('rTitle').textContent.replace(/\s+/g,' ').trim();
   const sub = document.getElementById('rSub').textContent;
-  const msg = `My GB trip plan: ${title} - ${sub}\n\nPlanned with GB Guide: https://gilgitbaltistanguide.com/planner`;
+  const dayLines = currentItinerary.map((d, i) => `Day ${i+1}: ${d.title}`).join('\n');
+  const msg = `My GB trip plan: ${title}\n${sub}\n\n${dayLines}\n\nPlanned with GB Guide: https://www.gilgitbaltistanguide.com/planner`;
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
@@ -2283,6 +2639,14 @@ function restoreItinerary() {
     if (saved.v === 2 && Array.isArray(saved.itinerary)) {
       currentItinerary = saved.itinerary;
       currentCtx = saved.ctx;
+      // Put the trip settings back so the season/group toggles re-plan the same trip
+      const c = saved.ctx || {};
+      if (c.entry) {
+        Object.assign(S, { origin:c.origin||null, entry:c.entry, style:c.style, days:c.days, season:c.season,
+          startDate:c.startDate||null, endDate:c.endDate||null, useSpecificDates:!!c.useSpecificDates, groupSize:c.groupSize||'couple' });
+        S.regions = new Set(c.regions || []);
+        renderAdjust();
+      }
       renderDays();
       enrichDays();
     } else {
@@ -2298,19 +2662,6 @@ function restoreItinerary() {
 updateProgress(0);
 updateNav();
 initLayout();
-// Initialize wake note on load
-onWakeTime('07:30');
-window.addEventListener('resize', () => {
-  // Only adjust if wizard is currently visible (i.e. user has clicked "Build My Own")
-  const wizardVisible = !document.getElementById('wizardWrap').classList.contains('hidden');
-  if (wizardVisible) {
-    if (!isMobile()) {
-      document.getElementById('heroWrap').style.display = '';
-    } else {
-      document.getElementById('heroWrap').style.display = 'none';
-    }
-  }
-});
 
 // On load: check for saved itinerary
 window.addEventListener('DOMContentLoaded', () => {
@@ -2510,9 +2861,14 @@ const WX_WARN = [
 
 function fetchDailyWeather(lat, lon, startDate, endDate, numDays) {
   // Open-Meteo only forecasts 16 days ahead
-  const daysAhead = Math.round((new Date(startDate) - new Date()) / 86400000);
+  const daysAhead = Math.round((new Date(startDate + 'T00:00:00') - new Date()) / 86400000);
+  // Open-Meteo also stops at 16 days ahead, so trim the end date to what it can forecast
+  const lastFc = new Date(); lastFc.setDate(lastFc.getDate() + 15);
+  if (new Date(endDate + 'T00:00:00') > lastFc) endDate = isoLocal(lastFc);
   if (daysAhead > 16) {
+    const old = document.getElementById('wxFarNote'); if (old) old.remove();
     const note = document.createElement('div');
+    note.id = 'wxFarNote';
     note.className = 'wx-amber wx-warn';
     note.style = 'margin:0 0 1rem';
     note.innerHTML = `📅 Weather forecast not available yet - Open-Meteo only covers 16 days ahead. Check back closer to your departure date.`;
@@ -2597,7 +2953,9 @@ async function fetchFlightStatus(iata) {
   if (!el) return;
   const airportName = iata === 'GIL' ? 'Gilgit' : 'Skardu';
   try {
-    const r = await fetch(`http://api.aviationstack.com/v1/flights?access_key=${AVIATION_KEY}&arr_iata=${iata}&limit=3`);
+    // No key configured yet: go straight to the honest fallback instead of a doomed request
+    if (!AVIATION_KEY || AVIATION_KEY.startsWith('YOUR_')) throw new Error('no key');
+    const r = await fetch(`https://api.aviationstack.com/v1/flights?access_key=${AVIATION_KEY}&arr_iata=${iata}&limit=3`);
     const d = await r.json();
     if (!d.data || !d.data.length) throw new Error('no data');
     const flights = d.data.slice(0, 3);
@@ -2627,15 +2985,17 @@ async function fetchFlightStatus(iata) {
 
 // ── ADS-B Exchange - live aircraft over GB airspace ──
 // Free community API. Shows wow-factor live flights over Karakoram.
+const ADSB_KEY = 'YOUR_RAPIDAPI_KEY'; // free tier at rapidapi.com/adsbexchange
 const ADSB_BBOX = { lat1: 34.5, lon1: 72.5, lat2: 37.2, lon2: 77.5 }; // GB airspace bounding box
 async function fetchLiveFlights(nearAirport) {
   const el = document.getElementById('rLiveFlights');
   if (!el) return;
+  if (ADSB_KEY.startsWith('YOUR_')) return; // not configured
   try {
     const { lat1, lon1, lat2, lon2 } = ADSB_BBOX;
     const r = await fetch(`https://adsbexchange-com1.p.rapidapi.com/v2/lat/${((lat1+lat2)/2).toFixed(2)}/lon/${((lon1+lon2)/2).toFixed(2)}/dist/250/`, {
       headers: {
-        'X-RapidAPI-Key': 'YOUR_RAPIDAPI_KEY', // free tier at rapidapi.com/adsbexchange
+        'X-RapidAPI-Key': ADSB_KEY,
         'X-RapidAPI-Host': 'adsbexchange-com1.p.rapidapi.com'
       }
     });
