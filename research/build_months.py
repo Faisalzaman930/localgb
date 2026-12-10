@@ -147,7 +147,7 @@ ICON={'open':'✅','closed':'⛔','check':'⚠️','snow':'❄️','bloom':'🌸
 
 def build_body(city, m):
     c=CITY[city]; disp=c['disp']; mn=MONTHS[m-1]; cl=CLIMATE[city][m-1]; tag,crowd,char=SEASON[m]
-    intro=(f"<p>Thinking about {disp} in {mn}? Here's the honest, on-the-ground picture for 2026 - the weather, what's actually open, "
+    intro=(f"<p>Thinking about {disp} in {mn}? Here's the honest, on-the-ground picture for 2027 - the weather, what's actually open, "
            f"how busy it is, and whether it's worth timing your trip for. In short, {mn} is {tag.lower()}: {char}.</p>")
     wx=(f'<h2>Weather in {disp} in {mn}</h2>\n'
         f'<ul class="trek-facts"><li>Avg high ~{cl["high"]}&deg;C</li><li>Avg low ~{cl["low"]}&deg;C</li><li>{esc(cl["cond"])}</li><li>{tag}</li></ul>\n'
@@ -186,8 +186,8 @@ def build(city, m):
     tmpl=os.path.join(ROOT, c['guide'].strip('/'), 'index.html')
     s=open(tmpl).read()
     head=s[:s.index('</head>')+len('</head>')]
-    title=f'{disp} in {mn} 2026: Weather, What\'s Open &amp; Tips'
-    desc=f"Visiting {disp} in {mn}? Honest 2026 guide to the weather (avg {CLIMATE[city][m-1]['high']}/{CLIMATE[city][m-1]['low']}C), what's open, crowds, the best things to do and what to pack."
+    title=f'{disp} in {mn} 2027: Weather, What\'s Open &amp; Tips'
+    desc=f"Visiting {disp} in {mn}? Honest 2027 guide to the weather (avg {CLIMATE[city][m-1]['high']}/{CLIMATE[city][m-1]['low']}C), what's open, crowds, the best things to do and what to pack."
     head=re.sub(r'<title>.*?</title>', f'<title>{title}</title>', head, count=1, flags=re.S)
     if '<meta name="description"' in head:
         head=re.sub(r'(<meta name="description" content=")[^"]*(")', lambda mm:mm.group(1)+esc(desc)+mm.group(2), head, count=1)
@@ -197,7 +197,7 @@ def build(city, m):
            f'<a href="/" style="color:inherit">Home</a> / <a href="{c["guide"]}" style="color:inherit">{disp}</a> / '
            f'<span style="color:var(--cream)">in {mn}</span></div>')
     main=(f'<main class="article">\n<div class="article-head">{crumb}\n'
-          f'<div class="article-eyebrow">When to Go &middot; {disp} &middot; {mn} 2026</div>\n'
+          f'<div class="article-eyebrow">When to Go &middot; {disp} &middot; {mn} 2027</div>\n'
           f'<h1 class="article-title">Thinking of {disp} in {mn}? Here\'s the Honest Picture</h1>\n'
           f'<div class="article-meta"><span>By <a href="/about"><strong>Faisal Zaman</strong></a></span>'
           f'<span class="sep">&middot;</span><span>Local, Gilgit-Baltistan</span><span class="sep">&middot;</span><span>Updated October 2026</span></div></div>\n'
