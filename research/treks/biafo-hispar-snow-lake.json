@@ -50,7 +50,7 @@
   "home": "https://hunzaguidespakistan.com",
   "pkg_url": "https://hunzaguidespakistan.com/tours/snow-lake-and-hispar-la-trek/",
   "days": "21 days",
-  "price_usd": 2490,
+  "price_usd": null,
   "includes": "domestic flights, road transfers, twin hotels, all camping lodging & equipment, licensed guides, permits & camping fees, support staff & porters (15kg), waste management, first aid, satellite phone",
   "meals": "breakfast, lunch, dinner daily, itemised",
   "good": "Second-cheapest all-inclusive; also a 15-day trek-only option at $1,875; transparent USD/EUR pricing",
@@ -89,14 +89,15 @@
    "Return Days 18-21 are bundled rather than detailed"
   ],
   "verdict": "A transparent, distance-and-time-detailed 21-day plan with solid acclimatization and clear glacier-safety notes, though it omits pricing tiers and staff-insurance specifics.",
-  "excludes": "International airfare/taxes, Pakistan visa fee, personal insurance, single supplement, sleeping bag, personal expenses, and tips for drivers/porters/staff."
+  "excludes": "International airfare/taxes, Pakistan visa fee, personal insurance, single supplement, sleeping bag, personal expenses, and tips for drivers/porters/staff.",
+  "checked": "2026-12"
  },
  {
   "operator": "Chogori Adventure",
   "home": "https://chogoriadventure.com",
   "pkg_url": "https://chogoriadventure.com/tour/snow-lake-biafo-hispar-la-trek/",
-  "days": "20 days",
-  "price_usd": 2700,
+  "days": "21 days",
+  "price_usd": 2800,
   "includes": "domestic flights/jeeps, twin hotels, full camping setup (tents, toilet tent), guides & staff, cook, porters (12kg), permits, satellite phone, boiled water & daily snacks, first aid",
   "meals": "all meals per itinerary",
   "good": "Fixed departures at a discounted rate (from $2,800); clear inclusions with satellite phone and first aid",
@@ -114,14 +115,15 @@
    "Pricing structure (group size, local vs foreign) not confirmable from retrievable content"
   ],
   "verdict": "Listed as a ~20-day, $2,700 fixed-departure Snow Lake/Hispar La trek, but the page did not load for the fetcher so details below the marketing summary are unconfirmed.",
-  "excludes": "Not retrievable - the page content could not be rendered; only a marketing summary was available via search."
+  "excludes": "Not retrievable - the page content could not be rendered; only a marketing summary was available via search.",
+  "checked": "2026-12"
  },
  {
   "operator": "Trango Adventure",
   "home": "https://trangoadventure.com",
   "pkg_url": "https://trangoadventure.com/tours/snow-lake-hispar-la-trek-pakistan/",
   "days": "22 days",
-  "price_usd": 2850,
+  "price_usd": 2795,
   "includes": "professional guide, all transfers & internal flights, land transport, hotels and camping, all permits, full camping infrastructure, porter & cook wages, staff insurance, emergency gear, satellite phone, first aid",
   "meals": "all meals, Day 1 lunch to Day 22 breakfast",
   "good": "'No Surcharge Guarantee' fixes the price after booking; low $170 deposit; staff insurance",
@@ -150,14 +152,15 @@
    "Travel insurance and personal expenses excluded"
   ],
   "verdict": "A detailed, well-equipped 22-day package at $2,850 with clear glacier-safety protocols, porter limits and partial staff insurance, though pricing is flat and heli-rescue is on the trekker.",
-  "excludes": "International flights, travel insurance, Pakistan visa fee, tips, miscellaneous expenses, and Islamabad/Skardu sightseeing; staff insurance excludes helicopter rescue."
+  "excludes": "International flights, travel insurance, Pakistan visa fee, tips, miscellaneous expenses, and Islamabad/Skardu sightseeing; staff insurance excludes helicopter rescue.",
+  "checked": "2026-12"
  },
  {
   "operator": "Moving Mountains",
   "home": "https://www.movingmntns.com",
   "pkg_url": "https://www.movingmntns.com/snow-lake-hispar-la",
-  "days": "19 days",
-  "price_usd": 4100,
+  "days": "20 days",
+  "price_usd": 4300,
   "includes": "all hotels between trek days, Islamabad transfers, ground transport, experienced guides, trekking & national-park permits, internal flights, porters (20kg), generator & mess tent, visa Letter of Invitation",
   "meals": "breakfast, lunch, dinner all days",
   "good": "Higher 20kg porter allowance; visa Letter of Invitation; Western-operator logistics",
@@ -197,7 +200,8 @@
    "Pre/post-tour accommodation and personal gear excluded"
   ],
   "verdict": "The most granular and transparent 19-day itinerary of the set with an honest difficulty FAQ and full porter/permit inclusions, but priced high at $4,100 with no staff-insurance detail.",
-  "excludes": "International flights, visa fees, pre/post-tour accommodation, personal gear, travel insurance, staff tips, and porter services exceeding 20 kg."
+  "excludes": "International flights, visa fees, pre/post-tour accommodation, personal gear, travel insurance, staff tips, and porter services exceeding 20 kg.",
+  "checked": "2026-12"
  },
  {
   "operator": "Epic Expeditions",

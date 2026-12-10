@@ -2,9 +2,9 @@
  {
   "operator": "TourRangers",
   "home": "https://tourrangers.pk",
-  "pkg_url": "https://tourrangers.pk/tours/trek-to-karambar-lake-darwaza-pass-and-broghil-valley/",
+  "pkg_url": "https://www.tourrangers.pk/tours/karambar-lake-trek",
   "days": "8 days",
-  "price_usd": 390,
+  "price_usd": 1990,
   "price_pkr": 110000,
   "includes": "private transport (Grand Cabin), waterproof twin/triple camps, professional guide and porters, mess tent + kitchen + cook, satellite phone and tracking, govt NOC/permits, fuel, tolls, taxes, basic first aid",
   "meals": "standard breakfast, daypack lunch, and dinner",
@@ -33,7 +33,8 @@
    "Emergency evacuation and personal insurance excluded"
   ],
   "verdict": "A focused, well-supported 8-day Broghil approach to Karambar Lake with rare safety extras (sat phone, permits) and honest PKR pricing. Best for those wanting a shorter, logistics-handled trip to the lake.",
-  "excludes": "Personal-luggage porter, emergency evacuation, personal insurance, and miscellaneous expenses."
+  "excludes": "Personal-luggage porter, emergency evacuation, personal insurance, and miscellaneous expenses.",
+  "checked": "2026-12"
  },
  {
   "operator": "Saltoro Summits",

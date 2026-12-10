@@ -4,7 +4,7 @@
   "home": "https://chogoriadventure.com",
   "pkg_url": "https://chogoriadventure.com/tour/spantik-base-camp-trek/",
   "days": "13 days",
-  "price_usd": 1300,
+  "price_usd": 1600,
   "includes": "domestic transport, hotels & tents, guide & staff, porters, permits & fees, satellite phone, first aid",
   "meals": "all meals on trek",
   "good": "True base-camp TREK (not the summit climb) at the lowest published price; clear inclusions",
@@ -38,14 +38,15 @@
    "Several long consecutive walking days"
   ],
   "verdict": "A pure 13-day base-camp trek to Spantik (no summit), well-supported and suited to fit trekkers wanting Karakoram scenery without technical climbing.",
-  "excludes": "International flights, Pakistan visa fees, personal gear, tips, and extra hotel nights."
+  "excludes": "International flights, Pakistan visa fees, personal gear, tips, and extra hotel nights.",
+  "checked": "2026-12"
  },
  {
   "operator": "Trango Adventure",
   "home": "https://trangoadventure.com",
   "pkg_url": "https://trangoadventure.com/tours/spantik-expedition/",
   "days": "31 days",
-  "price_usd": 3500,
+  "price_usd": 3600,
   "tiers": "Base Camp Service $3,500 · Full Board $5,000",
   "includes": "all logistics Islamabad-BC return, climbing permit & royalty, hotels, domestic flights, land transport, trekking guide, individual tent, hot water, solar/generator, emergency satellite phone",
   "meals": "three meals daily, fully inclusive",
@@ -78,14 +79,15 @@
    "Steep ice, crevasses and fixed-rope climbing between camps"
   ],
   "verdict": "A full 31-day climbing expedition to the 7,027m summit with comprehensive high-altitude logistics, geared toward climbers ready for an AD-grade objective.",
-  "excludes": "International flights, visa fees, personal climbing gear, travel/evacuation insurance, Sherpa summit bonus, extra hotel nights, and tips."
+  "excludes": "International flights, visa fees, personal climbing gear, travel/evacuation insurance, Sherpa summit bonus, extra hotel nights, and tips.",
+  "checked": "2026-12"
  },
  {
   "operator": "Hunza Guides Pakistan",
   "home": "https://hunzaguidespakistan.com",
   "pkg_url": "https://hunzaguidespakistan.com/spantik-expedition/",
-  "days": "28-30 days",
-  "price_usd": 3820,
+  "days": "28 days",
+  "price_usd": 3750,
   "tiers": "28d $3,820 · 30d $3,980",
   "includes": "royalty/climbing permit ($500pp), all domestic flights & transfers, hotel & trekking accommodation, guides & support staff, permits, camping fees, base-camp logistics, kitchen, first aid",
   "meals": "breakfast, lunch, dinner throughout",
@@ -118,7 +120,8 @@
    "Possible flight cancellation/weather delays"
   ],
   "verdict": "A 30-day AD-grade climbing expedition with a long 17-day summit window; thorough and well-suited as a stepping stone toward 8,000m peaks.",
-  "excludes": "International airfare, visa fees, personal insurance, tips, sleeping bag, services beyond base camp, and single-room supplements."
+  "excludes": "International airfare, visa fees, personal insurance, tips, sleeping bag, services beyond base camp, and single-room supplements.",
+  "checked": "2026-12"
  },
  {
   "operator": "Karakoram Treks",
@@ -162,7 +165,7 @@
   "home": "https://baltoroadventures.com",
   "pkg_url": "https://baltoroadventures.com/tour/spantik-peak-expedition/",
   "days": "28 days",
-  "price_usd": 4600,
+  "price_usd": null,
   "includes": "Full Board (groups 2-4): domestic flights & transfers, twin hotels, all trek/camp accommodation, licensed guide, govt climbing permit, cook & staff, porter (35kg), 2 high-altitude porters, 3 oxygen bottles pp, high-altitude tents/ropes/ice screws, first aid, satellite phone",
   "meals": "all meals throughout",
   "good": "Full-board with 3 oxygen bottles per person and high-altitude porters; Grade 2, good for a first 7000m ascent",
@@ -197,7 +200,8 @@
    "Demands significant high-altitude endurance"
   ],
   "verdict": "A 28-day climbing expedition with strong included logistics (oxygen, ropes, ice screws, experienced Sherpas) pitched at intermediate climbers on a largely non-technical 7,000m peak.",
-  "excludes": "Personal travel insurance, international airfare, personal climbing equipment (crampons, ice axe, harness, helmet), extra Islamabad nights, tips, and emergency rescue."
+  "excludes": "Personal travel insurance, international airfare, personal climbing equipment (crampons, ice axe, harness, helmet), extra Islamabad nights, tips, and emergency rescue.",
+  "checked": "2026-12"
  },
  {
   "operator": "NAMAS Adventure",

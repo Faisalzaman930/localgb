@@ -41,8 +41,8 @@
   "operator": "Chogori Adventure",
   "home": "https://chogoriadventure.com",
   "pkg_url": "https://chogoriadventure.com/tour/laila-peak-base-camp-trek/",
-  "days": "12 days",
-  "price_usd": 1500,
+  "days": "13 days",
+  "price_usd": 1600,
   "tiers": "9-20pax $1,500 · solo $2,500",
   "includes": "domestic transport, hotel & tent (twin), professional guide & staff, porters (15kg), cooking staff, permits & waste fees, satellite phone, first aid, camping equipment",
   "meals": "breakfast, lunch, dinner throughout",
@@ -74,7 +74,8 @@
    "Group rates compress slowly ($1,500 down to only $1,300 at 9-20 people)"
   ],
   "verdict": "Best for small groups wanting a guided 12-day trek with a Skardu acclimatization hike; solo travellers pay a premium.",
-  "excludes": "Excludes international flights, personal clothing, and tips to guides, cooks and porters."
+  "excludes": "Excludes international flights, personal clothing, and tips to guides, cooks and porters.",
+  "checked": "2026-12"
  },
  {
   "operator": "Inspire Karakoram",

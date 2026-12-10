@@ -2,9 +2,9 @@
  {
   "operator": "TourRangers",
   "home": "https://tourrangers.pk",
-  "pkg_url": "https://tourrangers.pk/tours/haramosh-valley/",
+  "pkg_url": "https://www.tourrangers.pk/tours/haramosh-valley-trek",
   "days": "6 days / 5 nights",
-  "price_usd": 750,
+  "price_usd": 550,
   "price_pkr": 60000,
   "includes": "private transport from Islamabad, 4x4 jeep for mountain segments, hotel + camping (sharing), professional guide, road tolls, basic first aid",
   "meals": "standard meals per itinerary (not itemised)",
@@ -33,14 +33,15 @@
    "Long overnight road approach (Day 0 departure) before any trekking"
   ],
   "verdict": "A fully itemised 6-day package with jeep, transport, guide and standard meals bundled at a clear PKR/USD price; the main gaps are an unspecified group discount and no stated lake altitude.",
-  "excludes": "Personal-luggage porters, emergency evacuation/rescue, tips, personal expenses, anything not listed."
+  "excludes": "Personal-luggage porters, emergency evacuation/rescue, tips, personal expenses, anything not listed.",
+  "checked": "2026-12"
  },
  {
   "operator": "Karakoram Backpackers",
   "home": "https://karakorambackpackers.com",
   "pkg_url": "https://karakorambackpackers.com/haramosh-kutwal-trek/",
   "days": "6 days",
-  "price_usd": 700,
+  "price_usd": null,
   "includes": "private transport, tolls/taxes, accommodation per itinerary, tour guide/driver, daily breakfast, bonfire, basic first aid; lunch and dinner NOT included",
   "meals": "breakfast only; lunch and dinner paid separately",
   "good": "Clear published USD price; itemised inclusions",
@@ -66,7 +67,8 @@
    "Lists lake at 4,200m, conflicting with the ~3,300m reference"
   ],
   "verdict": "A 6-day USD-priced trek with a generous two-night lake stay and a buffer day, but meal coverage is breakfast-only and the quoted price assumes a fairly large group.",
-  "excludes": "Lunch and dinner, hotel extras (e.g. water), entry tickets, insurance/liability, unforeseen circumstances."
+  "excludes": "Lunch and dinner, hotel extras (e.g. water), entry tickets, insurance/liability, unforeseen circumstances.",
+  "checked": "2026-12"
  },
  {
   "operator": "K2 Climbers",
