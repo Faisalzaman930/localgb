@@ -1112,3 +1112,12 @@ footer { background: #14110C; border-top: 1px solid rgba(176,125,43,0.30); }
 .news-meta{font-size:.8rem;color:var(--cream-2);margin-bottom:1.2rem}
 .news-meta a{color:var(--gold)}
 .update-note{background:#F6F2E9;border-left:3px solid var(--gold);border-radius:6px;padding:.8rem 1rem;font-size:.88rem;color:#2E2A22;margin:1.2rem 0}
+
+/* ─── NAV: fit 8 menu items (Dec 2026) ───────────────── */
+nav .nav-links a { white-space: nowrap; }
+@media (max-width: 1280px) { nav .nav-links { gap: 1.35rem; } }
+@media (max-width: 1100px) {
+  nav .nav-links { display: none; }
+  nav > .nav-cta { display: none; }
+  nav .nav-hamburger { display: flex; }
+}
