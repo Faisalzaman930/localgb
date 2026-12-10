@@ -94,7 +94,7 @@ def do_items(city, m):
         if m==10 or (m==11): return ['Shoot the golden autumn foliage around Karimabad and Duikar','Sunrise at Eagle\'s Nest (Duikar) over Rakaposhi']+base[:2]
         return ['Snow-quiet forts and bazaar with almost no crowds','Warm up with chapshuro, harissa and tumuro tea','Clear-sky peak views of Rakaposhi from Eagle\'s Nest']
     else:
-        base=['Boat on the heart-shaped Lower Kachura (Shangrila) lake','Visit the 17th-century Shigar Fort and Khaplu Palace','Hike up to Kharpocho Fort over the Indus']
+        base=['Boat on the heart-shaped Lower Kachura (Shangrila) lake','Visit the 17th-century Shigar Fort and 19th-century Khaplu Palace','Hike up to Kharpocho Fort over the Indus']
         if m in (3,4): return ['See the apricot blossom in Shigar and the side valleys','Sarfaranga cold desert in soft spring light']+base[:1]
         if m==5: return ['Green orchards and late blossom in Shigar and the side valleys','Sarfaranga and Katpana cold deserts before the summer heat']+base[:1]
         if m==6: return ['Jeep into Deosai once it opens (usually mid-to-late June)','Shigar Fort and Khaplu Palace in long, clear days']+base[:1]
