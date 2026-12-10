@@ -87,7 +87,7 @@ def wa_link(topic: str, food: bool = False) -> str:
     return f"https://wa.me/{NUMBER}?text={urllib.parse.quote(msg)}"
 
 
-TOPICS = {"food": "food in Gilgit-Baltistan", "travel/gb-food-guide": "GB food", "tours/hunza/5-days": "5-day Hunza tours",
+TOPICS = {"tours/our-trips": "your local-team trips", "food": "food in Gilgit-Baltistan", "travel/gb-food-guide": "GB food", "tours/hunza/5-days": "5-day Hunza tours",
           "tours/hunza/family": "Hunza family trips", "tours/hunza/budget": "budget Hunza tours",
           "travel/honeymoon": "honeymoons in northern Pakistan", "hunza/honeymoon": "a honeymoon in Hunza",
           "skardu/honeymoon": "a honeymoon in Skardu", "naran-kaghan/honeymoon": "a honeymoon in Naran"}
@@ -179,7 +179,13 @@ def help_block(link: str, food: bool = False, dumpling: bool = False) -> str:
 """
 
 
+# Our own trip pages carry their own booking box, so skip the "no booking, no catch" help block there.
+OWN_TRIPS = re.compile(r"^tours/(our-trips|yasin|hunza-skardu)(/|$)|^tours/(hunza|skardu|fairy-meadows)/\d+-days$")
+
+
 def wants_help(rel: str) -> bool:
+    if OWN_TRIPS.match(rel):
+        return False
     return (rel in HELP_PAGES or rel in DUMPLING_PAGES or any(rel.startswith(p) for p in HELP_PREFIXES)
             or any(rel.endswith(s) for s in HELP_SUFFIXES))
 

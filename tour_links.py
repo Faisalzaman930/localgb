@@ -27,19 +27,32 @@ HMOON = ("/hunza/honeymoon", "a honeymoon in Hunza")
 SMOON = ("/skardu/honeymoon", "a honeymoon in Skardu")
 NMOON = ("/naran-kaghan/honeymoon", "a honeymoon in Naran")
 MOONS = ("/travel/honeymoon", "honeymoon ideas for northern Pakistan")
+# Our own local-team trips (gen_trip_pages.py)
+OURS = ("/tours/our-trips", "all our local-team trips")
+OH6 = ("/tours/hunza/6-days", "our 6-day Hunza trip by road")
+OH7 = ("/tours/hunza/7-days", "our 7-day Hunza and Nagar trip")
+OS5 = ("/tours/skardu/5-days", "our 5-day Skardu trip")
+OS6 = ("/tours/skardu/6-days", "our 6-day Skardu and Khaplu trip")
+OS7 = ("/tours/skardu/7-days", "our 7-day Skardu trip")
+OY = ("/tours/yasin", "our Yasin and Phander trips")
+OY6 = ("/tours/yasin/6-days", "our 6-day Yasin and Phander trip")
+OY7 = ("/tours/yasin/7-days", "our 7-day Yasin, Phander and Ishkoman trip")
+OF5 = ("/tours/fairy-meadows/5-days", "our 5-day Fairy Meadows trip")
+OF7 = ("/tours/fairy-meadows/7-days", "our 7-day Fairy Meadows and Hunza trip")
+OHS = ("/tours/hunza-skardu", "our Hunza and Skardu trips")
+OHS10 = ("/tours/hunza-skardu/10-days", "our 10-day Fairy Meadows, Hunza and Skardu trip")
 
 LINKS = {
     "tours": ("Planning Hunza?", [HUNZA, H5, HFAM, HBUD, HMOON]),
-    "tours/hunza/5-days": ("Other ways to do Hunza:", [HUNZA, HBUD, HFAM]),
     "tours/hunza/family": ("Other ways to do Hunza:", [HUNZA, H5, HMOON]),
     "tours/hunza/budget": ("Other ways to do Hunza:", [HUNZA, H5, HFAM]),
-    "hunza": ("Rather have your trip organised?", [HUNZA, H5, HFAM, HBUD, HMOON]),
-    "hunza/places-to-visit": ("Want these sights in a ready-made trip?", [HUNZA, ISB]),
+    "hunza": ("Rather have your trip organised?", [H5, OH6, OH7, HUNZA, HFAM]),
+    "hunza/places-to-visit": ("Want these sights in a ready-made trip?", [H5, OH7, HUNZA]),
     "hunza/things-to-do": ("Prefer a guided trip that covers these?", [HUNZA, HFAM, FAIRY]),
     "hunza/karimabad": ("Planning a trip to Hunza?", [HUNZA, ISB]),
     "hunza/food": ("Planning the rest of your Hunza trip?", [HUNZA]),
     "hunza/weather": ("Picked your month?", [HUNZA, FAIRY]),
-    "skardu": ("Rather have your trip organised?", [SKARDU, SMOON, ISB]),
+    "skardu": ("Rather have your trip organised?", [OS5, OS6, OS7, SKARDU]),
     "naran-kaghan": ("Planning a trip for two?", [NMOON, MOONS]),
     "travel": ("Planning a honeymoon?", [MOONS, HMOON, SMOON, NMOON]),
     "travel/honeymoon": ("Ready to book?", [HUNZA, SKARDU, GB]),
@@ -49,11 +62,25 @@ LINKS = {
     "travel/best-time-to-visit-gb": ("Know when you're going?", [HUNZA, SKARDU, FAIRY, GB]),
     "skardu/restaurants": ("Planning the rest of your trip?", [SKARDU, HUNZA]),
     "gilgit/restaurants": ("Planning the rest of your trip?", [GILGIT, HUNZA, FAIRY]),
-    "travel/7-day-itinerary": ("Prefer a ready-made version of this itinerary?", [HUNZA, H5, SKARDU]),
-    "travel/14-day-itinerary": ("Prefer a ready-made trip?", [HUNZA, SKARDU, FAIRY]),
+    "travel/7-day-itinerary": ("Prefer a ready-made version of this itinerary?", [OH7, OS7, OF7, OURS]),
+    "travel/14-day-itinerary": ("Prefer a ready-made trip?", [OHS, OHS10, OURS]),
     "travel/budget-gb-itinerary": ("Comparing against a package?", [HBUD, HUNZA, LHR]),
-    "fairy-meadows/how-to-reach": ("Rather not arrange the jeep and hike yourself?", [FAIRY]),
-    "fairy-meadows/best-time-to-visit": ("Know when you're going?", [FAIRY, HUNZA]),
+    "fairy-meadows/how-to-reach": ("Rather not arrange the jeep and hike yourself?", [OF5, OF7, FAIRY]),
+    "fairy-meadows/best-time-to-visit": ("Know when you're going?", [OF5, OF7, FAIRY]),
+    # new: guides -> our trips
+    "hunza/things-to-do": ("Prefer a guided trip that covers these?", [H5, OH7, HFAM]),
+    "hunza/karimabad": ("Planning a trip to Hunza?", [H5, OH6, HUNZA]),
+    "skardu/things-to-do": ("Want these in a ready-made trip?", [OS5, OS6, SKARDU]),
+    "skardu/tourist-places": ("Want these sights in a ready-made trip?", [OS5, OS7, OHS]),
+    "deosai": ("Rather go with a local team and a 4x4?", [OS5, OS7, OHS10]),
+    "yasin": ("Rather go with people from Ghizer?", [OY6, OY7, OY]),
+    "yasin/things-to-do": ("Rather have it organised?", [OY6, OY7]),
+    "ishkoman": ("Rather go with a local team?", [OY7, OY]),
+    "ghizer": ("Rather go with people from Ghizer?", [OY6, OY7, OY]),
+    "fairy-meadows": ("Rather have the jeep, hike and cottage sorted?", [OF5, OF7, FAIRY]),
+    "gilgit": ("Using Gilgit as a base?", [OY6, H5, OURS]),
+    "travel/islamabad-to-skardu": ("Rather leave the logistics to us?", [OS5, OS7]),
+    "travel/islamabad-to-hunza": ("Rather leave the logistics to us?", [OH6, H5]),
 }
 
 
@@ -61,7 +88,7 @@ def block(lead, links):
     a = [f'<a href="{u}">{t}</a>' for u, t in links]
     joined = a[0] if len(a) == 1 else ", ".join(a[:-1]) + " or " + a[-1]
     return (f'{START}\n<div class="callout" style="max-width:820px;margin:2rem auto;"><p>'
-            f'<strong>{lead}</strong> See {joined} - real itineraries side by side, from a local.</p></div>\n{END}\n')
+            f'<strong>{lead}</strong> See {joined} - day-by-day plans from a local team.</p></div>\n{END}\n')
 
 
 def main():

@@ -155,6 +155,8 @@ CRUMB_LABELS = {
     "atm-locator": "Essentials Map",
     "kkh-map": "KKH Map",
     "yasin-ishkoman": "Yasin & Ishkoman",
+    "hunza-skardu": "Hunza & Skardu",
+    "our-trips": "Our Trips",
 }
 
 # Approx geo coordinates for place pages (lat, lon) — feeds schema.org geo.
