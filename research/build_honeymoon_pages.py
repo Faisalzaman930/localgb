@@ -150,7 +150,6 @@ PAGES = [
   ("Hunza Serena Hotel", "Karimabad &middot; luxury", "The safe upscale choice: consistent service and a panorama of Rakaposhi, Ultar and Lady Finger.", "9.1 Trip.com (24 reviews)"),
   ("Luxus Hunza Attabad Lake Resort", "Attabad Lake &middot; luxury", "Rooms right over the turquoise lake, with a spa. Book the newer rooms; closed in winter.", "9.0 Booking.com (361)"),
   ("Eagle's Nest Hotel", "Duikar &middot; upper tier", "The famous clifftop sunrise over 11 peaks. Stay one or two nights for the view, not the service.", "4.0 Tripadvisor (142)"),
-  ("Roomy Daastaan Hotel", "Karimabad &middot; mid-range", "Modern rooms and a big panoramic terrace - the best value for couples on a budget.", "8.7 Booking.com"),
   ("Passu Tourist Lodge", "Passu &middot; mid-range", "A small, quiet lodge under the Passu Cones - and open all winter.", "4.5 Tripadvisor (6)"),
 ])}
 {gallery([
