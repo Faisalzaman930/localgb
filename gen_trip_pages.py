@@ -561,6 +561,19 @@ for _trip, _seo, _title, _crumb in NEW:
         CRUMBS[_trip["slug"]] = _crumb
 
 
+from trips_themes import NEW_THEMED, THEMES, ALT_THEMES  # noqa: E402
+ALT.update(ALT_THEMES)
+for _trip, _seo, _title, _crumb in NEW_THEMED:
+    if _trip["slug"] not in SEO:
+        TRIPS.append(_trip)
+    SEO[_trip["slug"]] = _seo
+THEME_DEST = {k: v[0] for k, v in THEMES.items()}
+
+
+def is_honeymoon(x):
+    return "honeymoon" in x["slug"]
+
+
 def ordered(trips):
     """Durations first (5, 6, 7...), then the seasonal / who-it's-for / from-city trips."""
     return sorted(trips, key=lambda x: (x["slug"] in CRUMBS, x["days"]))
@@ -568,7 +581,7 @@ def ordered(trips):
 
 def card_price(x):
     g4, cp = price(x["days"], x["extras"])
-    return f"From {pkr(cp)} pp (for two)" if x["slug"].endswith("honeymoon") else f"From {pkr(g4)} pp (group of 4)"
+    return f"From {pkr(cp)} pp (for two)" if is_honeymoon(x) else f"From {pkr(g4)} pp (group of 4)"
 
 
 def trip_name(x):
@@ -719,7 +732,7 @@ def linkify(text, used, self_url):
 def trip_page(t):
     g4, cp = price(t["days"], t["extras"])
     kw, h1, desc, gal = SEO[t["slug"]]
-    couple_first = t["slug"].endswith("honeymoon")
+    couple_first = is_honeymoon(t)
     headline = cp if couple_first else g4
     assert len(desc) <= 155, (t["slug"], len(desc))
     title = TITLES[t["slug"]].format(p=pkr(headline)) if t["slug"] in TITLES else f"{t['days']} Days {kw} Tour 2026 from {pkr(headline)}"
@@ -735,7 +748,8 @@ def trip_page(t):
     days_html = "\n".join(f"<li><h3>Day {i}: {html.escape(a)}</h3><p>{linkify(b, used, '/' + t['slug'])}</p></li>"
                           for i, (a, b) in enumerate(t["itinerary"], 1))
     guide = {"Hunza": "/hunza", "Skardu": "/skardu", "Yasin & Ghizer": "/yasin", "Fairy Meadows": "/fairy-meadows",
-             "Hunza & Skardu": "/travel/14-day-itinerary"}[t["dest"]]
+             "Hunza & Skardu": "/travel/14-day-itinerary", "Honeymoon": "/travel/honeymoon", "Family": "/travel",
+             "Friends & Adventure": "/trekking", "Photography": "/things-to-do/stargazing-gb"}[t["dest"]]
     base = sum(v for _, v in PER_DAY)
     rows = "".join(f"<tr><td>{html.escape(l)}</td><td>{pkr(v * t['days'])}</td></tr>" for l, v in PER_DAY)
     rows += "".join(f"<tr><td>{html.escape(EXTRAS[e][0])} (split 4 ways)</td><td>{pkr(r500(EXTRAS[e][1] / 4))}</td></tr>"
@@ -753,6 +767,9 @@ def trip_page(t):
     ]
     faq_html = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)
     siblings = ordered([x for x in TRIPS if x["slug"] != t["slug"] and x["dest"] == t["dest"]])
+    for _k, _v in THEMES.items():  # themed trips also suggest the existing trips that fit the theme
+        if _v[0] == t["dest"]:
+            siblings += [x for x in TRIPS if x["slug"] in _v[6] and x["slug"] != t["slug"]]
     other = cards(siblings)[len('<div class="trip-cards">'):-len("</div>")]
     body = f"""<p>{html.escape(t['intro'])}</p>
 <div class="trip-facts">
@@ -838,20 +855,155 @@ def hub_page(rel, h):
                 h["img"], h["img_alt"], h["img_alt"], body, ld)
 
 
+def theme_hub_page(slug):
+    d, title, h1, desc, hero, intro, also = THEMES[slug]
+    own = ordered([x for x in TRIPS if x["dest"] == d])
+    extra = [next(x for x in TRIPS if x["slug"] == a) for a in also]
+    trips = own + extra
+    low = min(price(x["days"], x["extras"])[1 if is_honeymoon(x) else 0] for x in trips)
+    title, desc = title.format(p=pkr(low)), desc.format(p=pkr(low))
+    assert len(title) <= 62 and len(desc) <= 158, (slug, len(title), len(desc))
+    custom = (f'<div class="trip-price"><div class="small">Not quite right?</div>'
+              f'<div class="big" style="font-size:1.5rem">Design your own {html.escape(d.lower())} trip</div>'
+              f'<p class="small">Pick the valleys, the number of days and how you like to stay, and see an estimated price straight away.</p>'
+              f'<p><a class="trip-book" href="/tours/custom?theme={slug}">Customize your trip</a></p></div>')
+    faq = [(f"Can you change one of these {d.lower()} trips?", "Yes - every trip is private, so we can add or drop days, swap valleys or change hotels. Use the trip builder or message us."),
+           ("What's included in the price?", "Your own vehicle and driver, guesthouses, all meals, a local guide and our fee, itemised on each trip page. Flights and entry tickets are extra."),
+           ("How do we book?", f"Message us on WhatsApp ({WA_DISPLAY}) with your dates and group size. We confirm hotels and send an itemised quote before you pay anything.")]
+    faq_html = "<h2>FAQ</h2><div class=\"faq\">" + "".join(
+        f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq) + "</div>"
+    body = (f"<p>{html.escape(intro)}</p>\n{custom}\n<h2>Our {html.escape(d.lower())} trips</h2>{cards(trips)}\n{WHY}\n{faq_html}"
+            f"\n<p>See <a href=\"/tours/our-trips\">all our trips</a>.</p>")
+    graph = [{"@type": "ItemList", "name": f"{d} trips", "itemListElement": [
+        {"@type": "ListItem", "position": i, "url": f"{DOMAIN}/{x['slug']}", "name": SEO[x["slug"]][1]} for i, x in enumerate(trips, 1)]},
+        AGENCY, {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    crumbs = [("Home", "/"), ("Tours", "/tours"), (d, "/tours/" + slug)]
+    return page("tours/" + slug, title, desc, crumbs, f"{html.escape(d)} &middot; local team", h1,
+                f"{hero}-photo.webp", ALT.get(hero, d), ALT.get(hero, d), body, {"@context": "https://schema.org", "@graph": graph})
+
+
+VALLEYS = [  # (key, label, whole-group extra PKR, extra label)
+    ("hunza", "Hunza (Karimabad, Attabad, Passu)", 0, ""), ("khunjerab", "Khunjerab Pass (May-Oct)", 0, ""),
+    ("nagar", "Nagar (Hopar glacier)", 0, ""), ("skardu", "Skardu (Kachura, Shigar, Sarfaranga)", 0, ""),
+    ("khaplu", "Khaplu", 0, ""), ("deosai", "Deosai Plains (mid-Jun to Sep)", EXTRAS["deosai_jeep"][1], "Deosai 4x4"),
+    ("fairy", "Fairy Meadows", EXTRAS["fm_jeep"][1], "Raikot-Tato jeep"), ("yasin", "Yasin & Phander", 0, ""),
+    ("naltar", "Naltar lakes", 12000, "Naltar 4x4"), ("shimshal", "Shimshal", 20000, "Shimshal local 4x4"),
+    ("astore", "Astore & Rama Meadows", 0, ""), ("naran", "Naran & Babusar", 0, ""),
+]
+
+
+def custom_page():
+    per = {k: v for k, v in zip(["vehicle", "room", "meals", "guide", "fee"], [v for _, v in PER_DAY])}
+    data = {"vehicleDay": per["vehicle"] * 4, "roomPP": per["room"], "meals": per["meals"], "guide": per["guide"],
+            "fee": per["fee"], "valleys": {k: [lbl, ex, exl] for k, lbl, ex, exl in VALLEYS}, "wa": WA,
+            "themes": {k: v[0] for k, v in THEMES.items()}}
+    checks = "".join(f'<label class="cb"><input type="checkbox" name="v" value="{k}"> {html.escape(lbl)}</label>' for k, lbl, _, _ in VALLEYS)
+    theme_opts = '<option value="">Any - just a great trip</option>' + "".join(
+        f'<option value="{k}">{html.escape(v[0])}</option>' for k, v in THEMES.items())
+    body = f"""<p>Tell us what you'd like and see an estimated price straight away. When it looks right, send it to us on WhatsApp - we'll reply with a day-by-day plan and an itemised quote. Nothing is booked until you say so.</p>
+<style>
+.tb{{border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.5rem;background:#FFFCF5;margin:1.5rem 0}}
+.tb fieldset{{border:0;padding:0;margin:0 0 1.3rem}}
+.tb legend{{font-weight:700;margin-bottom:.5rem}}
+.tb .cbs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.35rem .8rem}}
+.tb .cb{{font-size:.92rem;display:flex;gap:.45rem;align-items:flex-start}}
+.tb select,.tb input[type=number],.tb input[type=text]{{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:200px}}
+.tb .row{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.3rem}}
+.tb .row label{{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.92rem}}
+.tb-out{{border-top:1px solid var(--line);padding-top:1.1rem}}
+.tb-out .big{{font-family:var(--fd,'Fraunces',serif);font-size:2rem;line-height:1.1}}
+.tb-out .small{{font-size:.85rem;color:#6B6458}}
+.tb-out table{{width:100%;border-collapse:collapse;font-size:.88rem;margin:.8rem 0}}
+.tb-out td{{padding:.35rem 0;border-bottom:1px solid var(--line)}} .tb-out td:last-child{{text-align:right}}
+</style>
+<form class="tb" id="tb" onsubmit="return false">
+<div class="row">
+<label>Trip type<select id="tb-theme">{theme_opts}</select></label>
+<label>Number of days<input type="number" id="tb-days" min="4" max="21" value="7"></label>
+<label>People<input type="number" id="tb-people" min="1" max="20" value="2"></label>
+</div>
+<div class="row">
+<label>Getting there<select id="tb-travel"><option value="road">By road from Islamabad</option><option value="fly1">Fly one way</option><option value="fly2">Fly both ways</option></select></label>
+<label>Where you stay<select id="tb-stay"><option value="1">Family guesthouses</option><option value="2">Comfortable hotels</option><option value="4">Boutique &amp; heritage (forts, resorts)</option></select></label>
+<label>Starting month<select id="tb-month"><option>Not sure yet</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option></select></label>
+</div>
+<fieldset><legend>Places you'd like to see</legend><div class="cbs">{checks}</div></fieldset>
+<div class="row"><label>Anything else?<input type="text" id="tb-notes" placeholder="e.g. we're vegetarian, mother uses a wheelchair, want a fort stay"></label></div>
+<div class="tb-out" aria-live="polite">
+<div class="small">Estimated price, 2026 (flights and entry tickets extra)</div>
+<div class="big" id="tb-pp">-</div>
+<div class="small" id="tb-total"></div>
+<table><tbody id="tb-rows"></tbody></table>
+<p class="small" id="tb-warn"></p>
+<p><a class="trip-book" id="tb-send" href="#" target="_blank" rel="noopener">{ICON}Send this to us on WhatsApp</a></p>
+<p class="small">This is an estimate from the same costs we use for our ready-made trips. Your final quote may be a little higher or lower depending on dates, hotels and roads.</p>
+</div>
+</form>
+<script>
+(function(){{
+var D={json.dumps(data, ensure_ascii=False)};
+var $=function(i){{return document.getElementById(i)}};
+var fmt=function(n){{return 'PKR '+Math.round(n).toLocaleString('en-US')}};
+var r500=function(n){{return Math.ceil(n/500)*500}};
+try{{var q=new URLSearchParams(location.search);if(q.get('theme')&&D.themes[q.get('theme')])$('tb-theme').value=q.get('theme');
+if(q.get('theme')==='honeymoon')$('tb-people').value=2; if(q.get('theme')==='family')$('tb-people').value=4;}}catch(e){{}}
+function calc(){{
+ var days=Math.max(4,Math.min(21,parseInt($('tb-days').value)||7));
+ var n=Math.max(1,Math.min(20,parseInt($('tb-people').value)||2));
+ var stay=parseFloat($('tb-stay').value);
+ var picks=[].slice.call(document.querySelectorAll('#tb input[name=v]:checked')).map(function(c){{return c.value}});
+ var cars=Math.ceil(n/4);
+ var vehicle=D.vehicleDay*cars/n, room=D.roomPP*stay*(n===1?2:1);
+ var perDay=vehicle+room+D.meals+D.guide+D.fee, extras=0, rows=[];
+ rows.push(['Your own vehicle and driver'+(cars>1?' ('+cars+' vehicles)':''),vehicle*days]);
+ rows.push([$('tb-stay').options[$('tb-stay').selectedIndex].text+(n===1?' (single room)':', twin share'),room*days]);
+ rows.push(['All meals',D.meals*days]); rows.push(['Local guide',D.guide*days]); rows.push(["Our team's fee",D.fee*days]);
+ picks.forEach(function(k){{var v=D.valleys[k];if(v[1]){{extras+=v[1]/n;rows.push([v[2]+' (shared)',v[1]/n]);}}}});
+ var pp=r500(perDay*days+extras);
+ $('tb-pp').textContent='About '+fmt(pp)+' per person';
+ $('tb-total').textContent=fmt(pp*n)+' for '+n+(n===1?' person':' people')+', '+days+' days';
+ $('tb-rows').innerHTML=rows.map(function(r){{return '<tr><td>'+r[0]+'</td><td>'+fmt(r[1])+'</td></tr>'}}).join('');
+ var w=[]; if(picks.length>Math.ceil(days/2))w.push('That\u2019s a lot of places for '+days+' days - we may suggest a day or two more.');
+ if($('tb-travel').value==='road'&&days<6)w.push('By road from Islamabad, under 6 days leaves little time in the valleys - flying one way helps.');
+ $('tb-warn').textContent=w.join(' ');
+ var th=$('tb-theme').value?D.themes[$('tb-theme').value]+' trip':'trip';
+ var msg='Hi Faisal, I designed a custom '+th+' on GB Guide:\\n- '+days+' days, '+n+' people\\n- Travel: '+$('tb-travel').options[$('tb-travel').selectedIndex].text+'\\n- Stay: '+$('tb-stay').options[$('tb-stay').selectedIndex].text+'\\n- Month: '+$('tb-month').value+'\\n- Places: '+(picks.length?picks.map(function(k){{return D.valleys[k][0]}}).join('; '):'not sure - please suggest')+($('tb-notes').value?'\\n- Notes: '+$('tb-notes').value:'')+'\\n- Estimate shown: '+fmt(pp)+' per person\\nCould you send me a plan and quote?';
+ $('tb-send').href='https://wa.me/'+D.wa+'?text='+encodeURIComponent(msg);
+}}
+document.getElementById('tb').addEventListener('input',calc);document.getElementById('tb').addEventListener('change',calc);calc();
+}})();
+</script>
+<h2>Or start from a ready-made trip</h2>
+<div class="trip-cards">""" + "".join(
+        f'<a href="/tours/{k}"><b>{html.escape(v[0])} trips</b><span>{html.escape(v[5][:110])}...</span></a>' for k, v in THEMES.items()) + """
+<a href="/tours/our-trips"><b>All our trips</b><span>Hunza, Skardu, Yasin, Fairy Meadows and more, 5 to 10 days.</span></a></div>"""
+    crumbs = [("Home", "/"), ("Tours", "/tours"), ("Customize", "/tours/custom")]
+    ld = {"@context": "https://schema.org", "@graph": [AGENCY]}
+    return page("tours/custom", "Custom Gilgit-Baltistan Tour 2026: Design Your Trip & Price",
+                "Design your own private Gilgit-Baltistan tour: pick valleys, days, group size and hotels, see an estimated price instantly, then send it to our local team.",
+                crumbs, "Customize &middot; local team", "Design Your Own Gilgit-Baltistan Trip",
+                "hunza-photo.webp", "Hunza Valley", "Hunza Valley.", body, ld)
+
+
 def our_trips_page():
     groups = []
     for dest, blurb in [("Hunza", "Forts, orchards, Attabad Lake and the road to China."),
                         ("Skardu", "Lakes, cold deserts, Deosai and the fort towns of Shigar and Khaplu."),
                         ("Yasin & Ghizer", "The quiet valleys: Yasin, Phander, Shandur and Ishkoman."),
                         ("Fairy Meadows", "Two nights under Nanga Parbat, the ninth-highest mountain on earth."),
-                        ("Hunza & Skardu", "The big Gilgit-Baltistan circuit, 8 to 10 days.")]:
+                        ("Hunza & Skardu", "The big Gilgit-Baltistan circuit, 8 to 10 days."),
+                        ("Honeymoon", "Private trips for two, from 5 to 10 days."),
+                        ("Family", "Short drives and easy days for kids and grandparents."),
+                        ("Friends & Adventure", "Base-camp hikes, jeep tracks and nights under canvas."),
+                        ("Photography", "Planned around sunrise, sunset and clear night skies.")]:
         groups.append(f"<h2>{html.escape(dest)}</h2><p>{html.escape(blurb)}</p>{cards(ordered([x for x in TRIPS if x['dest'] == dest]))}")
     body = ("<p>These are our own trips, run by our local team in Gilgit-Baltistan. Every one is private - your own car, "
             "your own driver, family-run guesthouses - with an itemised price where our fee is a line you can see. "
             "Pick a valley and a length, then message us your dates.</p>\n"
             + WHY + "\n" + "\n".join(groups)
-            + "\n<p>Want something else - Naltar, Astore, a honeymoon or a family trip with grandparents? "
-              f"<a href=\"{html.escape(wa('Hi Faisal, I would like a custom Gilgit-Baltistan trip. Our dates: ___, people: ___.'))}\" target=\"_blank\" rel=\"noopener\">Message us</a> and we'll build it.</p>")
+            + "\n<p>Want something else? <a href=\"/tours/custom\">Design your own trip</a> and see a price straight away, or "
+              f"<a href=\"{html.escape(wa('Hi Faisal, I would like a custom Gilgit-Baltistan trip. Our dates: ___, people: ___.'))}\" target=\"_blank\" rel=\"noopener\">message us</a>.</p>")
     crumbs = [("Home", "/"), ("Tours", "/tours"), ("Our Trips", "/tours/our-trips")]
     ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i, "url": f"{DOMAIN}/{x['slug']}", "name": SEO[x["slug"]][1]} for i, x in enumerate(TRIPS, 1)]}
@@ -875,12 +1027,27 @@ def hub_banner(dest=None):
             f'<a href="/tours/our-trips">All our trips</a>.</p></div>{HUB_END}')
 
 
+def hub_links():
+    dests = [("hunza", "Hunza"), ("skardu", "Skardu"), ("yasin", "Yasin & Ghizer"), ("fairy-meadows", "Fairy Meadows"),
+             ("hunza-skardu", "Hunza & Skardu")]
+    def card(slug, d):
+        ts = [x for x in TRIPS if x["dest"] == d]
+        low = min(price(x["days"], x["extras"])[1 if is_honeymoon(x) else 0] for x in ts)
+        return (f'<a href="/tours/{slug}"><img src="/images/{trip_img(ordered(ts)[0])}-photo.webp" alt="{html.escape(d)}" loading="lazy" width="600" height="400">'
+                f'<b>{html.escape(d)} trips</b><span>{len(ts)} trips from {pkr(low)} pp</span></a>')
+    by_dest = "".join(card(s, d) for s, d in dests)
+    by_theme = "".join(card(k, v[0]) for k, v in THEMES.items())
+    return (f'<h3 style="margin:1.4rem 0 .4rem">By destination</h3><div class="trip-cards">{by_dest}</div>'
+            f'<h3 style="margin:1.4rem 0 .4rem">By kind of trip</h3><div class="trip-cards">{by_theme}'
+            f'<a href="/tours/custom"><b>Design your own</b><span>Pick valleys, days and hotels - see a price straight away.</span></a></div>')
+
+
 def add_banner(rel, dest):
     p = ROOT / rel / "index.html"
     if not p.exists():
         return
     doc = p.read_text(encoding="utf-8")
-    doc = re.sub(re.escape(HUB_START) + ".*?" + re.escape(HUB_END), "", doc, flags=re.S)
+    doc = re.sub(r"\n?" + re.escape(HUB_START) + ".*?" + re.escape(HUB_END), "", doc, flags=re.S)
     if rel in HUB_SEO:
         # Lead with our own trips: keyword + price title, new H1, cards, then the comparison.
         d, title, h1, desc = HUB_SEO[rel]
@@ -910,7 +1077,7 @@ def add_banner(rel, dest):
                  '<p>Rather go with people who live here? These are our own private trips: your own car and driver, '
                  'family-run guesthouses and an itemised price, with our fee as its own line. '
                  '<a href="/tours/our-trips">See all our trips</a>.</p>'
-                 f'{cards(TRIPS)}</div></section>{HUB_END}')
+                 f'{hub_links()}</div></section>{HUB_END}')
         doc = doc.replace("<!-- BYLINE:END -->", "<!-- BYLINE:END -->\n" + block, 1)
     p.write_text(doc, encoding="utf-8")
 
@@ -921,6 +1088,9 @@ def main():
         out.append((t["slug"], trip_page(t)))
     for rel, h in DEST_HUBS.items():
         out.append((rel, hub_page(rel, h)))
+    for slug in THEMES:
+        out.append(("tours/" + slug, theme_hub_page(slug)))
+    out.append(("tours/custom", custom_page()))
     out.append(("tours/our-trips", our_trips_page()))
     for rel, doc in out:
         p = ROOT / rel / "index.html"
