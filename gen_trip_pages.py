@@ -214,7 +214,7 @@ TRIPS = [
         desc="A 6-day Yasin Valley and Phander tour run by a local Gilgit-Baltistan team: Gupis, Khalti Lake, Yasin villages, Phander Lake and Shandur in summer. Homestays, itemised price.",
         h1="6 Days in Yasin and Phander, the Valleys Tours Skip",
         route="Fly Islamabad → Gilgit, back by road", start="Gilgit airport", end="Islamabad",
-        season="May to October. Shandur Pass: roughly June to September (polo festival in July).",
+        season="May to October. Shandur Pass: roughly June to September (the polo festival is usually in June).",
         extras=[], flight_note="Flight to Gilgit (about PKR 19,000-28,000 one way in 2026).",
         intro="Yasin and Phander are where people in Gilgit go when they want quiet: poplar-lined villages, clear trout rivers and almost no tour coaches. Few agencies run trips here, because there's no big hotel to fill. That's exactly why we do.",
         itinerary=[
@@ -403,18 +403,167 @@ TRIPS = [
     ),
 ]
 
+YASIN_EXTRA = """<h2>Why go to Yasin Valley</h2>
+<p>Hunza and Skardu are wonderful, but in summer they're busy: hotel strips, jeep queues at Attabad, coaches at every viewpoint. Yasin is what those places felt like before. The valley floor sits at about 2,200 m, the main town is about 150 km from Gilgit, and most visitors are families from elsewhere in Gilgit-Baltistan rather than tour groups. People speak Burushaski and Khowar, and hospitality here is genuine and unpractised. You'll be invited for tea.</p>
+<ul>
+<li><strong>Yasin town and Yasin Fort</strong> - an old stone fort near the bazaar, weathered and partly ruined, tied to the 19th-century Great Game.</li>
+<li><strong>The upper villages towards Thoi</strong> - farm lanes, irrigation channels and orchards, best on foot with someone who knows the families.</li>
+<li><strong>Khalti Lake at Gupis</strong> - a still, green lake on the way in, and our first night on most trips.</li>
+<li><strong>Phander</strong> - a quiet lake and trout river further up the Ghizer valley, two hours on from Gupis.</li>
+<li><strong>Shandur Pass</strong> - the high polo ground at about 3,734 m, open roughly June to September.</li>
+<li><strong>Ishkoman</strong> - a long green valley running north from Gahkuch, on our 7 and 8-day trips.</li>
+</ul>
+<h2>Best time for a Yasin Valley tour</h2>
+<p>June to September is the main season: warm days of around 22-26 &deg;C in July and August, cool nights, and Shandur open. Late April brings apricot and cherry blossom to lower Yasin, and September-October is harvest time with excellent light. From November to March nights drop well below freezing and snow can close the road from Gupis for days, so we don't run trips then. The Shandur Polo Festival is usually held in June; dates are announced in spring.</p>
+<h2>How to reach Yasin</h2>
+<p>Yasin is reached from Gilgit on the Gilgit-Shandur road: about 2 hours to Gahkuch, another 1-1.5 hours to Gupis, then about an hour up into the Yasin valley. In total that's 4-5 hours by private car. From Islamabad, either drive (12-16 hours to Gilgit, usually with a night in Chilas) or fly to Gilgit on PIA's small ATR planes - about an hour, but often cancelled for cloud. Our 6 and 7-day trips fly in and drive out; the 8-day trip is road all the way. More detail is in our <a href="/yasin/how-to-reach">how to reach Yasin guide</a>.</p>
+<h2>What a Yasin tour costs</h2>
+<p>Our private Yasin trips cost from PKR 66,000 per person for 6 days, PKR 77,000 for 7 days and PKR 88,000 for 8 days, for a group of 4 in 2026. That covers your own vehicle and a local driver, guesthouses and homestays, all meals, a local guide and our fee - shown as its own line on each trip page. Flights to Gilgit aren't included. There are no ATMs in Yasin, so bring cash from Gilgit for anything personal.</p>
+<h2>Where you'll stay</h2>
+<p>There are no big hotels in Yasin, Phander or Ishkoman - that's part of the appeal. You'll sleep in simple, clean family guesthouses and homestays, and eat what the family eats. Expect patchy mobile signal: Jazz sometimes works in Yasin town, and not much beyond.</p>
+<h2>Is Yasin Valley safe?</h2>
+<p>Yes. It's a quiet farming valley, and our team is from Ghizer district. Foreign visitors need passport and visa copies for police checkposts, and areas near the Afghan border are restricted, so we keep to the open villages. In summer 2026 floods hit parts of Ishkoman, so we check every road before a trip and swap the plan if needed.</p>
+<p>Read our full <a href="/yasin">Yasin Valley travel guide</a>, <a href="/yasin/things-to-do">things to do in Yasin</a> and <a href="/yasin/weather">Yasin weather by month</a>.</p>"""
+
+YASIN_FAQ = [
+    ("How many days do you need for Yasin Valley?", "Six days is the minimum if you fly into Gilgit: one day each for Yasin, Phander and Shandur, plus travel. Seven days adds Ishkoman, and eight days lets you drive both ways from Islamabad."),
+    ("How much does a Yasin Valley tour cost?", "Our private trips start at PKR 66,000 per person for 6 days, for a group of 4 in 2026, including vehicle, driver, guesthouses, meals and a local guide. Flights to Gilgit are extra."),
+    ("How far is Yasin from Gilgit?", "About 150 km, or 4-5 hours by private car via Gahkuch and Gupis."),
+    ("When is the best time to visit Yasin Valley?", "June to September. Late April for blossom and September-October for harvest colours are also lovely. Winter is very cold and the road can close."),
+    ("Can we combine Yasin with Hunza?", "Yes - message us and we'll plan a 10-day Hunza and Yasin trip."),
+]
+
+
+HS_EXTRA = """<h2>Hunza or Skardu - why not both?</h2>
+<p>Hunza is villages, forts, orchards and the Karakoram Highway up to the China border. Skardu is Baltistan: big open valleys, lakes, cold deserts and the Deosai plateau. They're different enough that most people who see one want the other, and they're joined by road through Gilgit and the Indus gorge.</p>
+<h2>How the route works</h2>
+<p>Every trip starts with a door pick-up in Islamabad and two road days to Hunza, via Babusar Pass in summer or the Karakoram Highway the rest of the year. After Hunza we drive down to Gilgit and up the Jaglot-Skardu road to Baltistan (7-9 hours), then you fly home from Skardu. Skardu flights are jets and far more reliable than Gilgit's, and if one is cancelled our team drives you out instead. The 10-day trip adds two nights at Fairy Meadows under Nanga Parbat before Hunza.</p>
+<h2>Best time to go</h2>
+<p>May to October. For Deosai (roughly mid-June to late September) and Fairy Meadows (roughly May to September), go between June and September. Late July to mid-August brings monsoon landslides on parts of the route, so we keep a spare plan ready. Khunjerab Pass is open to visitors from May to October.</p>
+<h2>What it costs</h2>
+<p>From PKR 94,500 per person for 8 days, PKR 105,500 for 9 days and PKR 121,500 for 10 days, for a group of 4 in 2026, including your own vehicle and driver, guesthouses, all meals, local guides and our fee. The flight home from Skardu isn't included. Every trip page shows the full price breakdown.</p>
+<p>Read our <a href="/hunza">Hunza guide</a>, <a href="/skardu">Skardu guide</a> and the <a href="/travel/gilgit-to-skardu">Gilgit to Skardu road guide</a>.</p>"""
+
+HS_FAQ = [
+    ("How many days do you need for Hunza and Skardu?", "Eight days is the comfortable minimum with a flight home from Skardu. Nine days adds Khunjerab Pass, and ten days adds Fairy Meadows."),
+    ("How much does a Hunza and Skardu tour cost?", "Our private trips start at PKR 94,500 per person for 8 days, for a group of 4 in 2026, excluding the flight home from Skardu."),
+    ("How long is the drive from Hunza to Skardu?", "About 7-9 hours via Gilgit and the Jaglot-Skardu road along the Indus."),
+]
+
+
 DEST_HUBS = {
-    "tours/yasin": dict(dest="Yasin & Ghizer", img="yasin-photo.webp", img_alt="Yasin Valley",
-                        title="Yasin Valley Tours 2026: 6, 7 & 8 Day Trips With a Local Team",
-                        desc="Yasin Valley, Phander and Ishkoman tours run by a local Gilgit-Baltistan team: 6, 7 and 8-day trips with homestays, your own car and an itemised price.",
-                        h1="Yasin, Phander and Ishkoman Tours",
-                        intro="Ghizer's valleys are the quietest part of Gilgit-Baltistan - and one of the most searched. Our team is from here. Pick a length:"),
+    "tours/yasin": dict(dest="Yasin & Ghizer", img="yasin-photo.webp", img_alt="Yasin Valley, Ghizer",
+                        title="Yasin Valley Tour 2026: 6, 7 & 8 Days from PKR 66,000",
+                        desc="Yasin Valley tour packages by a local Ghizer team: 6, 7 and 8-day trips to Yasin, Phander, Shandur and Ishkoman. Homestays, from PKR 66,000.",
+                        h1="Yasin Valley Tour: 6, 7 & 8 Day Trips With a Local Team",
+                        intro="Yasin is one of the most searched valleys in Gilgit-Baltistan and one of the least visited. It runs about 120 km north from Gupis in Ghizer district, with poplar-lined villages, a ruined stone fort and almost no tourist traffic. Very few operators run trips here, because there's no big hotel to fill. Our team is from Ghizer. Pick a length:",
+                        extra=YASIN_EXTRA, faq=YASIN_FAQ),
     "tours/hunza-skardu": dict(dest="Hunza & Skardu", img="hunza-photo.webp", img_alt="Hunza Valley",
-                               title="Hunza & Skardu Tours 2026: 8, 9 & 10 Day Trips With a Local Team",
+                               title="Hunza & Skardu Tour 2026: 8, 9 & 10 Days from PKR 94,500",
                                desc="Hunza and Skardu tours run by a local team: 8, 9 and 10-day Gilgit-Baltistan trips with family guesthouses, your own car and an itemised price.",
-                               h1="Hunza and Skardu Tours",
+                               h1="Hunza & Skardu Tour Packages: 8, 9 & 10 Day Trips",
+                               extra=HS_EXTRA, faq=HS_FAQ,
                                intro="Both valleys in one trip, by road through Gilgit and the Indus gorge, flying home from Skardu. Pick a length:"),
 }
+
+# ------------------------------------------------------------ SEO (Dec 2026) --
+# From a Google.pk results check (10 Dec 2026): the top pages put the keyword in
+# the H1 and a price in the title, show 25-50 photos, and list their own packages
+# on one hub page. These settings apply that to our pages.
+SEO = {  # slug: (keyword for title, H1, meta description <= 155 chars, gallery)
+    "tours/hunza/5-days": ("Hunza", "5 Days Hunza Tour: Fly Up, Drive Back With a Local Team",
+        "5-day Hunza tour by a local GB team: Karimabad, Baltit & Altit forts, Attabad, Passu and Khunjerab. Private car, family guesthouses.",
+        ["karimabad", "baltit-fort", "altit-fort", "attabad", "borith-lake", "khunjerab"]),
+    "tours/hunza/6-days": ("Hunza", "6 Days Hunza Tour by Road, Without the Rush",
+        "6-day Hunza tour by road from Islamabad with a local team: Karimabad, Attabad, Passu, Khunjerab. Private car, family guesthouses, itemised price.",
+        ["attabad", "karimabad", "baltit-fort", "gulmit", "khunjerab", "rakaposhi"]),
+    "tours/hunza/7-days": ("Hunza", "7 Days Hunza Tour: Hunza and Nagar at a Local Pace",
+        "7-day Hunza and Nagar tour by road with a local team: Karimabad, Hopar glacier, Attabad, Passu, Khunjerab. Private car, itemised price.",
+        ["rakaposhi", "karimabad", "altit-fort", "attabad", "borith-lake", "khunjerab"]),
+    "tours/skardu/5-days": ("Skardu", "5 Days Skardu Tour: Deosai, Shigar & Khaplu by Air",
+        "5-day Skardu tour by air with a local team: Kachura, Deosai, Shigar Fort, Sarfaranga desert and Khaplu. Your own jeep, itemised price.",
+        ["kachura", "shangrila", "deosai", "shigar-fort", "sarfaranga", "khaplu"]),
+    "tours/skardu/6-days": ("Skardu", "6 Days Skardu Tour With a Night in Khaplu",
+        "6-day Skardu tour with a local team: Kachura, Deosai, Shigar, Sarfaranga and a night in Khaplu. Fly in and out, itemised price.",
+        ["khaplu", "kachura", "deosai", "shigar-valley", "sarfaranga", "kharpocho"]),
+    "tours/skardu/7-days": ("Skardu", "7 Days Skardu Tour: Drive Up the Indus, Fly Home",
+        "7-day Skardu tour with a local team: drive up via the Indus, then Kachura, Deosai, Shigar and Khaplu, and fly home. Itemised price.",
+        ["karakoram-highway", "kachura", "sarfaranga", "deosai", "shigar-fort", "khaplu"]),
+    "tours/yasin/6-days": ("Yasin Valley", "6 Days Yasin Valley Tour: Yasin and Phander",
+        "6-day Yasin Valley tour with a local Ghizer team: Gupis, Khalti Lake, Yasin villages, Phander Lake and Shandur in summer. Homestays.",
+        ["kargah-buddha", "gupis", "khalti", "yasin", "shandur", "shandur-lake"]),
+    "tours/yasin/7-days": ("Yasin Valley", "7 Days Yasin Valley Tour: Yasin, Phander & Ishkoman",
+        "7-day Yasin Valley tour with a local team: Yasin, Khalti Lake, Phander, Shandur and Ishkoman Valley. Homestays, your own car.",
+        ["ishkoman", "gupis", "khalti", "yasin", "shandur", "kargah-buddha"]),
+    "tours/yasin/8-days": ("Yasin Valley", "8 Days Yasin Valley & Ghizer Tour by Road",
+        "8-day Yasin Valley and Ghizer tour by road with a local team: Yasin, Phander, Shandur and Ishkoman. Homestays, itemised price.",
+        ["khalti", "babusar-road", "kargah-buddha", "yasin", "shandur", "ishkoman"]),
+    "tours/fairy-meadows/5-days": ("Fairy Meadows", "5 Days Fairy Meadows Tour: Two Nights Under Nanga Parbat",
+        "5-day Fairy Meadows tour with a local team: Raikot jeep and Tato hike, two nights under Nanga Parbat, Beyal Camp. Jeep included.",
+        ["fairymeadows", "babusar-road", "jeep", "fairymeadows-camp", "nanga-parbat"]),
+    "tours/fairy-meadows/7-days": ("Fairy Meadows & Hunza", "7 Days Fairy Meadows & Hunza Tour",
+        "7-day Fairy Meadows and Hunza tour with a local team: two nights under Nanga Parbat, then Karimabad, Attabad and Passu.",
+        ["nanga-parbat", "fairymeadows", "karimabad", "baltit-fort", "attabad", "gulmit"]),
+    "tours/hunza-skardu/8-days": ("Hunza & Skardu", "8 Days Hunza & Skardu Tour",
+        "8-day Hunza and Skardu tour with a local team: Karimabad, Attabad, Passu, then Shigar, Kachura and Deosai. Drive up, fly home.",
+        ["karimabad", "attabad", "gulmit", "shigar-fort", "kachura", "deosai"]),
+    "tours/hunza-skardu/9-days": ("Hunza & Skardu", "9 Days Hunza, Khunjerab & Skardu Tour",
+        "9-day Hunza, Khunjerab and Skardu tour with a local team: Karimabad, Passu, the China border, Shigar and Deosai. Itemised price.",
+        ["khunjerab", "karimabad", "borith-lake", "shigar-fort", "sarfaranga", "deosai"]),
+    "tours/hunza-skardu/10-days": ("Gilgit-Baltistan", "10 Days Gilgit-Baltistan Tour: Fairy Meadows, Hunza & Skardu",
+        "10-day Gilgit-Baltistan tour with a local team: Fairy Meadows, Hunza's forts and Attabad, then Skardu, Shigar and Deosai.",
+        ["fairymeadows-camp", "nanga-parbat", "baltit-fort", "attabad", "shigar-fort", "deosai"]),
+}
+
+ALT = {
+    "karimabad": "Karimabad village under the Hunza peaks", "baltit-fort": "Baltit Fort above Karimabad, Hunza",
+    "altit-fort": "Altit Fort on its cliff over the Hunza river", "attabad": "Attabad Lake, Upper Hunza",
+    "borith-lake": "Borith Lake near Passu, Gojal", "khunjerab": "Khunjerab Pass on the Pakistan-China border",
+    "gulmit": "Gulmit village, Upper Hunza", "rakaposhi": "Rakaposhi seen from the Karakoram Highway",
+    "kachura": "Upper Kachura Lake, Skardu", "shangrila": "Shangrila (Lower Kachura) near Skardu",
+    "deosai": "Deosai Plains, Baltistan", "shigar-fort": "Shigar Fort, Baltistan",
+    "shigar-valley": "Shigar Valley orchards and fields", "sarfaranga": "Sarfaranga cold desert near Skardu",
+    "khaplu": "Khaplu in the Shyok valley, Ghanche", "kharpocho": "Kharpocho Fort above Skardu town",
+    "karakoram-highway": "The Karakoram Highway along the Indus", "kargah-buddha": "The Kargah Buddha carving near Gilgit",
+    "gupis": "Gupis on the Ghizer river", "khalti": "Khalti Lake, Gupis", "yasin": "Yasin Valley, Ghizer",
+    "shandur": "Shandur Pass polo ground", "shandur-lake": "Shandur Lake on the pass",
+    "ishkoman": "Ishkoman Valley, Ghizer", "babusar-road": "The road over Babusar Pass",
+    "jeep": "A jeep on a mountain road in Gilgit-Baltistan", "fairymeadows": "Fairy Meadows below Nanga Parbat",
+    "fairymeadows-camp": "Cottages at Fairy Meadows", "nanga-parbat": "Nanga Parbat from the Fairy Meadows side",
+    "hunza": "Hunza Valley", "skardu": "Skardu valley", "hunza-autumn": "Hunza Valley in autumn",
+}
+
+HUB_SEO = {  # hand-written comparison hubs: put our own trips first
+    "tours/hunza": ("Hunza", "Hunza Tour Packages 2026: 5, 6 & 7 Days from {p}",
+                    "Hunza Tour Packages 2026: Our Local Trips & Others Compared",
+                    "Hunza tour packages 2026 from {p} per person: 5, 6 and 7-day trips by a local team, plus 10 other operators' Hunza tours compared."),
+    "tours/skardu": ("Skardu", "Skardu Tour Packages 2026: 5, 6 & 7 Days from {p}",
+                     "Skardu Tour Packages 2026: Our Local Trips & Others Compared",
+                     "Skardu tour packages 2026 from {p} per person: 5, 6 and 7-day trips by a local team, plus 8 other operators' Skardu tours compared."),
+    "tours/fairy-meadows": ("Fairy Meadows", "Fairy Meadows Tour Packages 2026: 5 & 7 Days from {p}",
+                            "Fairy Meadows Tour Packages 2026: Our Local Trips & Others Compared",
+                            "Fairy Meadows tour packages 2026 from {p} per person: 5 and 7-day trips by a local team, plus other operators' tours compared."),
+}
+
+
+def gallery(names, dest):
+    figs = "".join(
+        f'<figure><img src="/images/{n}-photo.webp" alt="{html.escape(ALT.get(n, dest))}" loading="lazy" width="600" height="400">'
+        f'<figcaption>{html.escape(ALT.get(n, dest))}</figcaption></figure>' for n in names)
+    return f'<h2>Photos from this trip</h2><div class="trip-gallery">{figs}</div>'
+
+
+def trip_img(t):
+    return SEO[t["slug"]][3][0]
+
+
+AGENCY = {"@type": "TravelAgency", "@id": f"{DOMAIN}/#local-team", "name": "GB Guide local team",
+          "url": f"{DOMAIN}/tours/our-trips", "telephone": "+92-311-1915550",
+          "image": f"{DOMAIN}/images/hunza-photo.webp", "priceRange": "PKR 55,000-121,500 per person",
+          "areaServed": "Gilgit-Baltistan, Pakistan",
+          "address": {"@type": "PostalAddress", "addressRegion": "Gilgit-Baltistan", "addressCountry": "PK"},
+          "parentOrganization": {"@id": f"{DOMAIN}/#org"}}
+
 
 # ------------------------------------------------------------- CHROME -------
 src = (ROOT / "tours/skardu/index.html").read_text(encoding="utf-8")
@@ -445,6 +594,12 @@ CSS = """<style>
 .trip-cards a:hover{border-color:#C8903A}
 .trip-cards b{display:block;font-size:1rem;margin-bottom:.25rem}
 .trip-cards span{font-size:.84rem;color:#6B6458}
+.trip-cards img{display:block;max-width:none;width:calc(100% + 2.2rem);margin:-1rem -1.1rem .8rem;height:150px;object-fit:cover;border-radius:10px 10px 0 0}
+.trip-cards a{overflow:hidden}
+.trip-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.8rem;margin:1.2rem 0 2rem}
+.trip-gallery figure{margin:0}
+.trip-gallery img{display:block;width:100%;height:170px;object-fit:cover;border-radius:8px}
+.trip-gallery figcaption{font-size:.76rem;color:#6B6458;margin-top:.3rem;line-height:1.4}
 </style>"""
 
 WHY = """<h2>Why travel with us - and not a typical tour</h2>
@@ -534,6 +689,12 @@ def linkify(text, used, self_url):
 
 def trip_page(t):
     g4, cp = price(t["days"], t["extras"])
+    kw, h1, desc, gal = SEO[t["slug"]]
+    assert len(desc) <= 155, (t["slug"], len(desc))
+    title = f"{t['days']} Days {kw} Tour 2026 from {pkr(g4)}"
+    if len(title + " | Local Team") <= 60:
+        title += " | Local Team"
+    t = dict(t, title=title, desc=desc, h1=h1)
     url = f"{DOMAIN}/{t['slug']}"
     parent = t["slug"].rsplit("/", 1)[0]
     msg = (f"Hi Faisal, I'd like to book the {t['days']}-day {t['dest']} trip. "
@@ -560,8 +721,7 @@ def trip_page(t):
     ]
     faq_html = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)
     siblings = [x for x in TRIPS if x["slug"] != t["slug"] and x["dest"] == t["dest"]]
-    other = "".join(f'<a href="/{x["slug"]}"><b>{x["days"]} days - {html.escape(x["dest"])}</b><span>{html.escape(x["route"])}</span></a>'
-                    for x in siblings)
+    other = cards(siblings)[len('<div class="trip-cards">'):-len("</div>")]
     body = f"""<p>{html.escape(t['intro'])}</p>
 <div class="trip-facts">
 <div><b>Length</b>{t['days']} days</div>
@@ -580,6 +740,7 @@ def trip_page(t):
 {days_html}
 </ol>
 <p>{html.escape(SPARE_DAY_NOTE)}</p>
+{gallery(gal, t['dest'])}
 {WHY}
 <h2>What the price pays for</h2>
 <div class="trip-price"><table><tbody>{rows}</tbody></table>
@@ -596,13 +757,20 @@ def trip_page(t):
 <div class="faq">{faq_html}</div>"""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "TouristTrip", "name": t["h1"], "description": t["desc"], "url": url,
-         "touristType": "Private group", "provider": {"@id": f"{DOMAIN}/#org"},
+         "touristType": "Private group", "provider": {"@id": f"{DOMAIN}/#local-team"},
+         "image": [f"{DOMAIN}/images/{n}-photo.webp" for n in gal],
          "itinerary": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i, "name": f"Day {i}: {a}", "description": b}
              for i, (a, b) in enumerate(t["itinerary"], 1)]},
          "offers": {"@type": "Offer", "price": g4, "priceCurrency": "PKR", "url": url,
                     "availability": "https://schema.org/InStock",
                     "description": "Per person, private trip for a group of 4"}},
+        {"@type": "Product", "name": title.split(" from ")[0], "description": desc, "url": url,
+         "image": [f"{DOMAIN}/images/{n}-photo.webp" for n in gal],
+         "brand": {"@type": "Brand", "name": "GB Guide"},
+         "offers": {"@type": "Offer", "price": g4, "priceCurrency": "PKR", "url": url,
+                    "availability": "https://schema.org/InStock", "seller": {"@id": f"{DOMAIN}/#local-team"}}},
+        AGENCY,
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
     crumbs = [("Home", "/"), ("Tours", "/tours")]
@@ -616,17 +784,25 @@ def trip_page(t):
 
 def cards(trips):
     return '<div class="trip-cards">' + "".join(
-        f'<a href="/{x["slug"]}"><b>{x["days"]} days - {html.escape(x["dest"])}</b>'
+        f'<a href="/{x["slug"]}"><img src="/images/{trip_img(x)}-photo.webp" alt="{html.escape(ALT.get(trip_img(x), x["dest"]))}" loading="lazy" width="600" height="400">'
+        f'<b>{html.escape(SEO[x["slug"]][1].split(":")[0])}</b>'
         f'<span>{html.escape(x["route"])}<br>From {pkr(price(x["days"], x["extras"])[0])} pp (group of 4)</span></a>'
         for x in trips) + "</div>"
 
 
 def hub_page(rel, h):
     trips = [x for x in TRIPS if x["dest"] == h["dest"]]
-    body = f"<p>{html.escape(h['intro'])}</p>\n{cards(trips)}\n{WHY}\n<p>See <a href=\"/tours/our-trips\">all our trips</a>.</p>"
+    faq = h.get("faq", [])
+    faq_html = ("<h2>FAQ</h2><div class=\"faq\">" + "".join(
+        f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq) + "</div>") if faq else ""
+    body = (f"<p>{html.escape(h['intro'])}</p>\n{cards(trips)}\n{h.get('extra', '')}\n{WHY}\n{faq_html}"
+            f"\n<p>See <a href=\"/tours/our-trips\">all our trips</a>.</p>")
     crumbs = [("Home", "/"), ("Tours", "/tours"), (h["dest"], "/" + rel)]
-    ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
-        {"@type": "ListItem", "position": i, "url": f"{DOMAIN}/{x['slug']}", "name": x["h1"]} for i, x in enumerate(trips, 1)]}
+    items = {"@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "url": f"{DOMAIN}/{x['slug']}", "name": SEO[x["slug"]][1]} for i, x in enumerate(trips, 1)]}
+    graph = [items, AGENCY] + ([{"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}] if faq else [])
+    ld = {"@context": "https://schema.org", "@graph": graph}
     return page(rel, h["title"], h["desc"], crumbs, f"{html.escape(h['dest'])} &middot; local team", h["h1"],
                 h["img"], h["img_alt"], h["img_alt"], body, ld)
 
@@ -652,7 +828,7 @@ def our_trips_page():
                 "Gilgit-Baltistan Tours by a Local Team: 5-10 Day Trips 2026",
                 "Private 5 to 10-day Gilgit-Baltistan tours run by a local team: Hunza, Skardu, Yasin, Fairy Meadows. Family guesthouses, your own car and an itemised price.",
                 crumbs, "Our trips &middot; local team &middot; 2026",
-                "Gilgit-Baltistan Trips, Run by People Who Live Here",
+                "Gilgit-Baltistan Tour Packages 2026, Run by a Local Team",
                 "hunza-photo.webp", "Hunza Valley", "Hunza Valley.", body, ld)
 
 
@@ -674,7 +850,28 @@ def add_banner(rel, dest):
         return
     doc = p.read_text(encoding="utf-8")
     doc = re.sub(re.escape(HUB_START) + ".*?" + re.escape(HUB_END), "", doc, flags=re.S)
-    if '<div class="article-body">' in doc:
+    if rel in HUB_SEO:
+        # Lead with our own trips: keyword + price title, new H1, cards, then the comparison.
+        d, title, h1, desc = HUB_SEO[rel]
+        trips = [x for x in TRIPS if x["dest"] == d]
+        low = pkr(min(price(x["days"], x["extras"])[0] for x in trips))
+        title, desc = title.format(p=low), desc.format(p=low)
+        assert len(title) <= 60 and len(desc) <= 155, (rel, len(title), len(desc))
+        doc = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", doc, count=1, flags=re.S)
+        doc = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + html.escape(desc) + m.group(2), doc, count=1)
+        doc = re.sub(r'(<h1 class="article-title">).*?(</h1>)', lambda m: m.group(1) + html.escape(h1) + m.group(2), doc, count=1, flags=re.S)
+        ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Our {d} tour packages",
+              "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{DOMAIN}/{x['slug']}",
+                                   "name": SEO[x["slug"]][1]} for i, x in enumerate(trips, 1)]}
+        block = (f'{HUB_START}{CSS}<h2>Our {html.escape(d)} tour packages</h2>'
+                 f'<p>These are our own private {html.escape(d)} trips, run by our local team in Gilgit-Baltistan: your own car and driver, '
+                 'family-run guesthouses and an itemised price, with our fee as its own line. Prices are per person for a group of 4 in 2026.</p>'
+                 f'{cards(trips)}<p><a href="/tours/our-trips">See all our trips</a> - or read on for other operators\' '
+                 f'{html.escape(d)} tours, compared honestly.</p>'
+                 f'<h2>{html.escape(d)} tours from other operators, compared</h2>'
+                 f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{HUB_END}')
+        doc = doc.replace('<div class="article-body">', '<div class="article-body">\n' + block, 1)
+    elif '<div class="article-body">' in doc:
         doc = doc.replace('<div class="article-body">', '<div class="article-body">\n' + hub_banner(dest), 1)
     elif "<!-- BYLINE:END -->" in doc:   # the /tours hub uses the section layout
         block = (f'{HUB_START}<section class="section"><div style="max-width:1100px;margin:0 auto">{CSS}'
@@ -702,6 +899,8 @@ def main():
     for rel, dest in [("tours", None), ("tours/hunza", "Hunza"), ("tours/skardu", "Skardu"),
                       ("tours/fairy-meadows", "Fairy Meadows")]:
         add_banner(rel, dest)
+        if rel in HUB_SEO:
+            seo_inject.inject(ROOT / rel / "index.html")  # refresh OG/Twitter titles
     # sitemap: append new URLs without touching existing lastmod dates
     sm = ROOT / "sitemap.xml"
     xml = sm.read_text(encoding="utf-8")
